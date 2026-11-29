@@ -1,58 +1,81 @@
-import React from 'react';
-import { Modal, Pressable, StyleSheet, View } from 'react-native';
+import React, { useEffect, useRef } from 'react';
+import { Linking, Modal, Pressable, StyleSheet, View } from 'react-native';
+import { CameraView, useCameraPermissions } from 'expo-camera';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Colors } from '../../styles/colors';
 import { Radius } from '../../styles/tokens';
-import { SIMULATED_INVALID_QR, SIMULATED_VALID_QR } from '../../data/absen';
 import { AppButton } from '../atoms/AppButton';
 import { AppText } from '../atoms/AppText';
 
 interface QrScannerModalProps {
   visible: boolean;
   onClose: () => void;
-  /** Dipanggil dengan isi QR yang "terbaca". */
+  /** Dipanggil sekali dengan isi QR yang terbaca. */
   onScanned: (data: string) => void;
 }
 
-const FRAME = 230;
+const FRAME = 240;
 
-/**
- * PEMINDAI SIMULASI: belum memakai kamera. Dua tombol di bawah menggantikan hasil scan.
- * Nanti file ini diganti versi expo-camera dengan props yang sama (visible, onClose, onScanned).
- */
+/** Pemindai QR memakai kamera belakang. Meminta izin kamera saat dibuka. */
 export function QrScannerModal({ visible, onClose, onScanned }: QrScannerModalProps) {
   const insets = useSafeAreaInsets();
+  const [permission, requestPermission] = useCameraPermissions();
+  const handled = useRef(false);
+
+  // Setiap dibuka, izinkan satu hasil scan baru.
+  useEffect(() => {
+    if (visible) handled.current = false;
+  }, [visible]);
+
+  useEffect(() => {
+    if (visible && permission && !permission.granted && permission.canAskAgain) {
+      void requestPermission();
+    }
+  }, [visible, permission, requestPermission]);
+
+  const handleScan = ({ data }: { data: string }) => {
+    if (handled.current) return; // kamera bisa memanggil berkali-kali untuk QR yang sama
+    handled.current = true;
+    onScanned(data);
+  };
+
+  const granted = permission?.granted === true;
 
   return (
     <Modal visible={visible} animationType="slide" onRequestClose={onClose} statusBarTranslucent>
-      <View style={[styles.container, { paddingTop: insets.top + 72, paddingBottom: insets.bottom + 24 }]}>
-        <View style={styles.center}>
-          <View style={styles.frame}>
-            <MaterialCommunityIcons name="qrcode-scan" size={72} color={Colors.accentLight} />
-          </View>
-          <AppText weight="bold" style={styles.hint}>Arahkan kamera ke QR absen</AppText>
-          <AppText variant="caption" style={styles.note}>
-            Mode simulasi: kamera belum dipasang. Pilih hasil scan di bawah.
-          </AppText>
-        </View>
+      <View style={styles.container}>
+        {granted ? (
+          <CameraView
+            style={StyleSheet.absoluteFill}
+            facing="back"
+            barcodeScannerSettings={{ barcodeTypes: ['qr'] }}
+            onBarcodeScanned={handleScan}
+          />
+        ) : null}
 
-        <View style={styles.actions}>
-          <AppButton
-            label="Simulasikan QR benar"
-            iconName="check-circle-outline"
-            iconPosition="left"
-            onPress={() => onScanned(SIMULATED_VALID_QR)}
-            fullWidth
-          />
-          <AppButton
-            label="Simulasikan QR salah"
-            iconName="close-circle-outline"
-            iconPosition="left"
-            variant="glass"
-            onPress={() => onScanned(SIMULATED_INVALID_QR)}
-            fullWidth
-          />
+        <View style={[styles.overlay, { paddingTop: insets.top + 72, paddingBottom: insets.bottom + 32 }]}>
+          {granted ? (
+            <View style={styles.center}>
+              <View style={styles.frame} />
+              <AppText weight="bold" style={styles.hint}>Arahkan kamera ke QR absen</AppText>
+              <AppText variant="caption" style={styles.note}>QR di layar admin berganti tiap 30 detik.</AppText>
+            </View>
+          ) : (
+            <View style={styles.center}>
+              <MaterialCommunityIcons name="camera-off-outline" size={56} color={Colors.accentLight} />
+              <AppText weight="bold" style={styles.hint}>Izin kamera diperlukan</AppText>
+              <AppText variant="caption" style={styles.note}>Kamera dipakai hanya untuk memindai QR absen.</AppText>
+              <View style={styles.permissionButton}>
+                <AppButton
+                  label={permission?.canAskAgain === false ? 'Buka Pengaturan' : 'Izinkan Kamera'}
+                  onPress={() =>
+                    permission?.canAskAgain === false ? void Linking.openSettings() : void requestPermission()
+                  }
+                />
+              </View>
+            </View>
+          )}
         </View>
 
         <Pressable
@@ -70,7 +93,8 @@ export function QrScannerModal({ visible, onClose, onScanned }: QrScannerModalPr
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#0B1410', paddingHorizontal: 24, justifyContent: 'space-between' },
+  container: { flex: 1, backgroundColor: '#0B1410' },
+  overlay: { flex: 1, paddingHorizontal: 24 },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   frame: {
     width: FRAME,
@@ -78,12 +102,10 @@ const styles = StyleSheet.create({
     borderRadius: Radius.lg,
     borderWidth: 3,
     borderColor: Colors.accentLight,
-    alignItems: 'center',
-    justifyContent: 'center',
   },
   hint: { color: Colors.textLight, marginTop: 22, textAlign: 'center' },
-  note: { color: Colors.textLight, opacity: 0.75, marginTop: 6, textAlign: 'center' },
-  actions: { gap: 12 },
+  note: { color: Colors.textLight, opacity: 0.8, marginTop: 6, textAlign: 'center' },
+  permissionButton: { marginTop: 20 },
   close: {
     position: 'absolute',
     right: 16,

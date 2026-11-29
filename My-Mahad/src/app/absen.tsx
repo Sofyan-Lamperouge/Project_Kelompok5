@@ -1,5 +1,5 @@
 import React, { useCallback, useState } from 'react';
-import { ActivityIndicator, ScrollView, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Linking, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
@@ -9,18 +9,26 @@ import { useAbsen } from '../hooks/use-absen';
 import { formatClock, formatDateTime } from '../utils/format-time';
 import { AppButton } from '../components/atoms/AppButton';
 import { AppText } from '../components/atoms/AppText';
-import { AbsenPreviewSwitcher } from '../components/molecules/AbsenPreviewSwitcher';
 import { EmptyState } from '../components/molecules/EmptyState';
 import { ErrorBanner } from '../components/molecules/ErrorBanner';
 import { ScreenHeader } from '../components/molecules/ScreenHeader';
 import { SectionHeader } from '../components/molecules/SectionHeader';
 import { StatusBanner } from '../components/molecules/StatusBanner';
 import { QrScannerModal } from '../components/organisms/QrScannerModal';
+import { RequireAuth } from '../components/organisms/RequireAuth';
 
 const joinNames = (names: string[]) =>
   names.length <= 1 ? (names[0] ?? '') : `${names.slice(0, -1).join(', ')} atau ${names[names.length - 1]}`;
 
 export default function AbsenScreen() {
+  return (
+    <RequireAuth role="mahasiswa">
+      <AbsenContent />
+    </RequireAuth>
+  );
+}
+
+function AbsenContent() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const {
@@ -35,7 +43,6 @@ export default function AbsenScreen() {
     scan,
     dismissReceipt,
     dismissError,
-    preview,
   } = useAbsen();
   const [scannerOpen, setScannerOpen] = useState(false);
 
@@ -52,7 +59,7 @@ export default function AbsenScreen() {
     [scan],
   );
 
-  const canScan = location.status === 'inside' && sessions.length > 0 && !submitting;
+  const canScan = location.status === 'inside' && sessions.some((s) => !s.attended) && !submitting;
 
   return (
     <View style={styles.container}>
@@ -65,7 +72,6 @@ export default function AbsenScreen() {
         showsVerticalScrollIndicator={false}
       >
         <ScreenHeader title="Absensi" onBack={goBack} />
-        <AbsenPreviewSwitcher mode={preview.mode} onChange={preview.setMode} />
 
         <View style={styles.stack}>
           {receipt ? (
@@ -92,7 +98,11 @@ export default function AbsenScreen() {
                 title="Izin lokasi diperlukan"
                 message="Absen hanya bisa dibuka di dalam gedung, jadi aplikasi perlu mengetahui lokasi Anda."
               />
-              <AppButton label="Izinkan Lokasi" onPress={() => void reload()} fullWidth />
+              <AppButton
+                label={location.canAskAgain ? 'Izinkan Lokasi' : 'Buka Pengaturan'}
+                onPress={() => (location.canAskAgain ? void reload() : void Linking.openSettings())}
+                fullWidth
+              />
             </View>
           ) : null}
 
@@ -141,6 +151,12 @@ export default function AbsenScreen() {
                     <AppText variant="caption">
                       {formatClock(s.mulai)} – {formatClock(s.selesai)}
                     </AppText>
+                    {s.attended ? (
+                      <View style={styles.attendedRow}>
+                        <MaterialCommunityIcons name="check-circle" size={16} color={Colors.primary} />
+                        <AppText weight="bold" style={styles.attendedText}>Sudah absen</AppText>
+                      </View>
+                    ) : null}
                   </View>
                 ))
               )}
@@ -205,6 +221,8 @@ const styles = StyleSheet.create({
   },
   chipText: { color: Colors.primary, fontSize: 13 },
   sessionTitle: { fontSize: 16 },
+  attendedRow: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 4 },
+  attendedText: { color: Colors.primary, fontSize: 12 },
   historyRow: {
     flexDirection: 'row',
     alignItems: 'center',

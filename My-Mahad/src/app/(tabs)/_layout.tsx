@@ -7,18 +7,23 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { GlassView } from '../../components/atoms/GlassView';
 import { TabBarIcon } from '../../components/molecules/TabBarIcon';
 
-// 1. IMPORT USER PROVIDER
-import { UserProvider } from '../../context/UserContext'; 
+import { RequireAuth } from '../../components/organisms/RequireAuth';
 
 type IconProps = { focused: boolean; color: string; size: number };
 
 export default function TabLayout() {
+  return (
+    <RequireAuth role="mahasiswa">
+      <StudentTabs />
+    </RequireAuth>
+  );
+}
+
+function StudentTabs() {
   const height = useTabBarHeight();
   const { bottom } = useSafeAreaInsets();
 
   return (
-    // 2. BUNGKUS TABS DENGAN USER PROVIDER
-    <UserProvider>
       <Tabs
         screenOptions={{
           headerShown: false,
@@ -82,11 +87,7 @@ export default function TabLayout() {
             ),
           }}
         />
-        
-        {/* 3. TAB KELUAR SUDAH DIHAPUS DARI SINI */}
-        
       </Tabs>
-    </UserProvider>
   );
 }
 

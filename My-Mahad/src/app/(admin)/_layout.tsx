@@ -1,9 +1,9 @@
 import React, { ComponentProps } from 'react';
-import { Redirect, Tabs } from 'expo-router';
+import { Tabs } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { setStatusBarStyle } from 'expo-status-bar';
 import { AdminDataProvider } from '../../context/AdminDataContext';
-import { useAuth } from '../../context/AuthContext';
+import { RequireAuth } from '../../components/organisms/RequireAuth';
 import { useGlassTabOptions } from '../../hooks/use-glass-tab-options';
 import { TabBarIcon } from '../../components/molecules/TabBarIcon';
 
@@ -23,6 +23,7 @@ const TAB_ITEMS: readonly TabItem[] = [
   { name: 'pengajuan-reservasi', title: 'Reservasi', active: 'calendar', inactive: 'calendar-outline' },
   { name: 'kelola-kamar', title: 'Kamar', active: 'bed', inactive: 'bed-outline' },
   { name: 'kelola-pengaduan', title: 'Pengaduan', active: 'chatbubble-ellipses', inactive: 'chatbubble-ellipses-outline' },
+  { name: 'kelola-absensi', title: 'Absensi', active: 'qr-code', inactive: 'qr-code-outline' },
 ];
 
 // Hanya Dashboard yang punya header hijau (ikon status bar putih); halaman lain berlatar terang.
@@ -31,13 +32,18 @@ const LIGHT_STATUS_BAR_ROUTES = ['dashboard'];
 /**
  * Tab navigasi admin + penjaga rute. CATATAN: penjaga ini hanya pengaman di sisi aplikasi
  * (supaya pengguna biasa tidak melihat halaman admin). Pembatasan data yang sebenarnya
- * WAJIB dilakukan di backend.
+ * dilakukan di backend (RLS Supabase).
  */
 export default function AdminLayout() {
-  const { session } = useAuth();
-  const screenOptions = useGlassTabOptions(); // hook harus dipanggil sebelum return bersyarat
+  return (
+    <RequireAuth role="admin">
+      <AdminTabs />
+    </RequireAuth>
+  );
+}
 
-  if (session?.role !== 'admin') return <Redirect href="/(auth)/login" />;
+function AdminTabs() {
+  const screenOptions = useGlassTabOptions();
 
   return (
     <AdminDataProvider>

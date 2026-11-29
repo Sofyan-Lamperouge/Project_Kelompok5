@@ -11,14 +11,14 @@ interface ServiceItem {
   subtitle: string;
   iconName: IconName;
   /** Kosongkan jika halaman tujuan belum tersedia. */
-  href?: '/reservasi' | '/pengaduan' | '/absen';
+  href?: '/reservasi' | '/pengaduan' | '/absen' | '/tutor';
 }
 
 const SERVICES: readonly ServiceItem[] = [
   { key: 'kamar', title: 'Pilih Kamar', subtitle: 'Lihat ketersediaan kamar', iconName: 'account', href: '/reservasi' },
   { key: 'absensi', title: 'Absensi', subtitle: 'Absen kegiatan asrama', iconName: 'clipboard-check-outline', href: '/absen' },
   { key: 'pengaduan', title: 'Pengaduan', subtitle: 'Laporkan fasilitas yang bermasalah', iconName: 'message-alert-outline', href: '/pengaduan' },
-  { key: 'tutor', title: 'Info Tutor', subtitle: 'Informasi pembimbing dan jadwal', iconName: 'account-tie' },
+  { key: 'tutor', title: 'Info Tutor', subtitle: 'Informasi pembimbing dan jadwal', iconName: 'account-tie', href: '/tutor' },
 ];
 
 /** Jeda awal agar animasi grid dimulai setelah header & banner. */

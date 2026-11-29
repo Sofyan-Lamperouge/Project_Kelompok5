@@ -1,17 +1,28 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import * as Location from 'expo-location';
+import { useFocusEffect } from 'expo-router';
+import { useAuth } from '../context/AuthContext';
 import {
-  ABSEN_MESSAGES,
+  ABSEN_ERRORS,
   ActiveSession,
   AttendanceReceipt,
   AttendanceRecord,
-  SAMPLE_BUILDING,
-  SAMPLE_BUILDING_NAMES,
-  SIMULATED_INVALID_QR,
-  buildSampleHistory,
-  buildSampleSessions,
+  BuildingGeo,
+  QR_PREFIX,
+  absenErrorMessage,
+  isBuildingConfigured,
 } from '../data/absen';
+import {
+  AttendanceError,
+  LocationFix,
+  fetchActiveSessions,
+  fetchBuildingGeos,
+  fetchMyAttendance,
+  submitAttendance,
+} from '../services/attendance-service';
+import { distanceMeters } from '../utils/geo';
 
-/** Keadaan lokasi mahasiswa. Sekarang dipilih manual lewat tombol pratinjau; nanti dari GPS. */
+/** Keadaan lokasi mahasiswa terhadap gedung kegiatan. */
 export type LocationState =
   | { status: 'checking' }
   | { status: 'denied'; canAskAgain: boolean }
@@ -19,19 +30,9 @@ export type LocationState =
   | { status: 'outside'; nearest: { name: string; distance: number }; buildingNames: string[] }
   | { status: 'inside'; building: { key: string; name: string }; distance: number };
 
-/** Tampilan yang bisa dipilih lewat tombol pratinjau. */
-export type PreviewMode =
-  | 'inside'
-  | 'berhasil'
-  | 'gagal'
-  | 'empty'
-  | 'outside'
-  | 'denied'
-  | 'error'
-  | 'checking';
-
 export interface AbsenState {
   location: LocationState;
+  /** Sesi berlangsung di gedung tempat mahasiswa berada. */
   sessions: ActiveSession[];
   history: AttendanceRecord[];
   loading: boolean;
@@ -42,117 +43,194 @@ export interface AbsenState {
   scan: (payload: string) => Promise<void>;
   dismissReceipt: () => void;
   dismissError: () => void;
-  preview: { mode: PreviewMode; setMode: (mode: PreviewMode) => void };
 }
 
-const delay = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+const LOCATION_TIMEOUT_MS = 20_000;
 
-/**
- * Logika halaman Absen mahasiswa dengan DATA CONTOH (tanpa Supabase, tanpa GPS, tanpa kamera).
- * Bentuk keluarannya (AbsenState) sengaja dibuat sama dengan yang nanti dipakai versi sungguhan.
- */
-export function useAbsen(): AbsenState {
-  const baseSessions = useMemo(() => buildSampleSessions(), []);
-  const baseHistory = useMemo(() => buildSampleHistory(), []);
+function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error('timeout')), ms);
+    promise.then(
+      (v) => {
+        clearTimeout(timer);
+        resolve(v);
+      },
+      (e) => {
+        clearTimeout(timer);
+        reject(e);
+      },
+    );
+  });
+}
 
-  const [mode, setModeState] = useState<PreviewMode>('inside');
-  const [submitting, setSubmitting] = useState(false);
-  const [attendedIds, setAttendedIds] = useState<string[]>([]);
-  const [newRecords, setNewRecords] = useState<AttendanceRecord[]>([]);
-  const [scanReceipt, setScanReceipt] = useState<AttendanceReceipt | null>(null);
-  const [scanError, setScanError] = useState<string | null>(null);
-  const [dismissed, setDismissed] = useState(false);
+async function ensurePermission(): Promise<{ granted: true } | { granted: false; canAskAgain: boolean }> {
+  const current = await Location.getForegroundPermissionsAsync();
+  if (current.granted) return { granted: true };
+  if (current.canAskAgain) {
+    const asked = await Location.requestForegroundPermissionsAsync();
+    if (asked.granted) return { granted: true };
+    return { granted: false, canAskAgain: asked.canAskAgain };
+  }
+  return { granted: false, canAskAgain: false };
+}
 
-  const setMode = useCallback((next: PreviewMode) => {
-    setModeState(next);
-    setScanReceipt(null);
-    setScanError(null);
-    setDismissed(false);
-  }, []);
+async function getFix(): Promise<LocationFix> {
+  const pos = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.High });
+  return {
+    lat: pos.coords.latitude,
+    lng: pos.coords.longitude,
+    accuracy: pos.coords.accuracy ?? null,
+    mocked: pos.mocked === true, // hanya diisi di Android
+  };
+}
 
-  let location: LocationState;
-  switch (mode) {
-    case 'outside':
-      location = {
-        status: 'outside',
-        nearest: { name: SAMPLE_BUILDING.name, distance: 840 },
-        buildingNames: [...SAMPLE_BUILDING_NAMES],
-      };
-      break;
-    case 'denied':
-      location = { status: 'denied', canAskAgain: true };
-      break;
-    case 'error':
-      location = { status: 'error', message: ABSEN_MESSAGES.gpsOff };
-      break;
-    case 'checking':
-      location = { status: 'checking' };
-      break;
-    default:
-      location = { status: 'inside', building: SAMPLE_BUILDING, distance: 32 };
+/** Tentukan apakah mahasiswa berada di dalam salah satu gedung (pemeriksaan awal di HP; keputusan akhir tetap di server). */
+async function resolveLocation(geos: BuildingGeo[]): Promise<LocationState> {
+  const perm = await ensurePermission();
+  if (!perm.granted) return { status: 'denied', canAskAgain: perm.canAskAgain };
+
+  if (!(await Location.hasServicesEnabledAsync())) {
+    return { status: 'error', message: ABSEN_ERRORS.gps_off };
   }
 
-  const sessions = location.status === 'inside' && mode !== 'empty' ? baseSessions : [];
-  const history = mode === 'empty' ? [] : [...newRecords, ...baseHistory];
+  let fix: LocationFix;
+  try {
+    fix = await withTimeout(getFix(), LOCATION_TIMEOUT_MS);
+  } catch {
+    return { status: 'error', message: ABSEN_ERRORS.location_unreadable };
+  }
+
+  const configured = geos.filter(isBuildingConfigured);
+  if (configured.length === 0) return { status: 'error', message: ABSEN_ERRORS.building_not_configured };
+
+  const measured = configured
+    .map((b) => ({ b, distance: distanceMeters(fix.lat, fix.lng, b.latitude, b.longitude) }))
+    .sort((x, y) => x.distance - y.distance);
+  const nearest = measured[0];
+
+  if (nearest.distance <= nearest.b.radiusM) {
+    return { status: 'inside', building: { key: nearest.b.key, name: nearest.b.name }, distance: nearest.distance };
+  }
+  return {
+    status: 'outside',
+    nearest: { name: nearest.b.name, distance: nearest.distance },
+    buildingNames: configured.map((b) => b.name),
+  };
+}
+
+export function useAbsen(): AbsenState {
+  const { session } = useAuth();
+  const userId = session?.id ?? null;
+
+  const [location, setLocation] = useState<LocationState>({ status: 'checking' });
+  const [rawSessions, setRawSessions] = useState<ActiveSession[]>([]);
+  const [history, setHistory] = useState<AttendanceRecord[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [receipt, setReceipt] = useState<AttendanceReceipt | null>(null);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+
+  const mounted = useRef(true);
+  const busy = useRef(false);
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+    };
+  }, []);
+
+  /** Sesi aktif + riwayat (tanpa mengukur lokasi). */
+  const loadData = useCallback(async () => {
+    if (!userId) return;
+    const [active, hist] = await Promise.all([fetchActiveSessions(), fetchMyAttendance(userId)]);
+    if (!mounted.current) return;
+    setRawSessions(active);
+    setHistory(hist);
+  }, [userId]);
+
+  const reload = useCallback(async () => {
+    setLoading(true);
+    setLocation({ status: 'checking' });
+    try {
+      const [geos] = await Promise.all([fetchBuildingGeos(), loadData()]);
+      const next = await resolveLocation(geos);
+      if (mounted.current) setLocation(next);
+    } catch {
+      if (mounted.current) setLocation({ status: 'error', message: ABSEN_ERRORS.load_failed });
+    } finally {
+      if (mounted.current) setLoading(false);
+    }
+  }, [loadData]);
+
+  // Ukur ulang lokasi tiap halaman dibuka.
+  useFocusEffect(
+    useCallback(() => {
+      void reload();
+    }, [reload]),
+  );
 
   const scan = useCallback(
     async (payload: string) => {
-      if (submitting) return;
-      setSubmitting(true);
-      setScanReceipt(null);
-      setScanError(null);
-      setDismissed(false);
-      await delay(900);
+      if (busy.current) return;
+      setReceipt(null);
+      setSubmitError(null);
 
-      if (payload === SIMULATED_INVALID_QR) {
-        setScanError(ABSEN_MESSAGES.invalidQr);
-      } else {
-        const next = baseSessions.find((s) => !attendedIds.includes(s.id));
-        if (!next) {
-          setScanError(ABSEN_MESSAGES.alreadyAttended);
-        } else {
-          const now = new Date().toISOString();
-          setAttendedIds((ids) => [...ids, next.id]);
-          setNewRecords((records) => [
-            { id: `n-${next.id}-${records.length}`, scannedAt: now, kegiatan: next.kegiatan, tutor: next.tutor },
-            ...records,
-          ]);
-          setScanReceipt({ kegiatan: next.kegiatan, tutor: next.tutor, gedung: SAMPLE_BUILDING.name, waktu: now });
-        }
+      // QR yang bukan QR absen tidak perlu dikirim ke server.
+      if (!payload.startsWith(QR_PREFIX)) {
+        setSubmitError(ABSEN_ERRORS.invalid_qr);
+        return;
       }
-      setSubmitting(false);
+
+      busy.current = true;
+      setSubmitting(true);
+      try {
+        const perm = await ensurePermission();
+        if (!perm.granted) throw new AttendanceError('location_required');
+
+        // Lokasi diambil ulang SAAT scan (bukan memakai lokasi lama dari saat halaman dibuka).
+        let fix: LocationFix;
+        try {
+          fix = await withTimeout(getFix(), LOCATION_TIMEOUT_MS);
+        } catch {
+          throw new AttendanceError('location_unreadable');
+        }
+
+        const result = await submitAttendance(payload, fix);
+        if (mounted.current) setReceipt(result);
+        await loadData().catch(() => undefined); // riwayat & tanda "sudah absen"
+      } catch (e) {
+        if (mounted.current) setSubmitError(absenErrorMessage(e instanceof AttendanceError ? e.code : ''));
+      } finally {
+        busy.current = false;
+        if (mounted.current) setSubmitting(false);
+      }
     },
-    [submitting, baseSessions, attendedIds],
+    [loadData],
   );
 
-  const sampleReceipt: AttendanceReceipt = {
-    kegiatan: baseSessions[0].kegiatan,
-    tutor: baseSessions[0].tutor,
-    gedung: SAMPLE_BUILDING.name,
-    waktu: new Date().toISOString(),
-  };
+  const attendedIds = useMemo(() => new Set(history.map((h) => h.sessionId)), [history]);
 
-  const receipt = scanReceipt ?? (mode === 'berhasil' && !dismissed ? sampleReceipt : null);
-  const submitError = scanError ?? (mode === 'gagal' && !dismissed ? ABSEN_MESSAGES.expiredQr : null);
+  const sessions = useMemo<ActiveSession[]>(
+    () =>
+      location.status === 'inside'
+        ? rawSessions
+            .filter((s) => s.buildingKey === location.building.key)
+            .map((s) => ({ ...s, attended: attendedIds.has(s.id) }))
+        : [],
+    [location, rawSessions, attendedIds],
+  );
 
   return {
     location,
     sessions,
     history,
-    loading: false,
+    loading,
     submitting,
     receipt,
     submitError,
-    reload: async () => {},
+    reload,
     scan,
-    dismissReceipt: () => {
-      setScanReceipt(null);
-      setDismissed(true);
-    },
-    dismissError: () => {
-      setScanError(null);
-      setDismissed(true);
-    },
-    preview: { mode, setMode },
+    dismissReceipt: () => setReceipt(null),
+    dismissError: () => setSubmitError(null),
   };
 }
