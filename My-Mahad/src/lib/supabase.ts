@@ -44,5 +44,7 @@ export const supabase = createClient(url, anonKey, {
     autoRefreshToken: true,
     persistSession: true,
     detectSessionInUrl: false,
+    // PKCE: token tidak lewat URL redirect (lebih aman untuk login Google di HP). google-auth.ts sudah menangani ?code=.
+    flowType: 'pkce',
   },
 });

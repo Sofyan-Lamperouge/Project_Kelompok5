@@ -19,16 +19,17 @@ const validateNim = (value: string): string | undefined => {
   // Admin menggunakan username "admin"
   if (nim.toLowerCase() === 'admin') return undefined;
 
-  if (!/^\d{10,}$/.test(nim)) {
-    return 'NIM harus berupa angka (minimal 10 digit).';
+  // Aturan sama dengan pendaftaran (use-register-form.ts): angka, minimal 6 digit.
+  if (!/^\d{6,}$/.test(nim)) {
+    return 'NIM harus berupa angka (minimal 6 digit).';
   }
 
   return undefined;
 };
 
 const validatePassword = (value: string): string | undefined => {
+  // Saat login cukup diwajibkan terisi; aturan panjang hanya berlaku saat membuat password.
   if (!value.trim()) return 'Password wajib diisi.';
-  if (value.length < 6) return 'Password minimal 6 karakter.';
 
   return undefined;
 };

@@ -7,7 +7,7 @@ import React, {
   useState,
 } from 'react';
 import { AppState } from 'react-native';
-import type { User } from '@supabase/supabase-js';
+import { isAuthRetryableFetchError, type User } from '@supabase/supabase-js';
 import { supabase } from '../lib/supabase';
 import { sessionFromOAuthUrl, startGoogleOAuth } from '../lib/google-auth';
 
@@ -50,6 +50,10 @@ interface AuthContextValue {
   hasPassword: boolean;
   /** true selama sesi tersimpan di HP sedang dipulihkan saat aplikasi dibuka. */
   loading: boolean;
+  /** true jika sesi tersimpan belum bisa dipulihkan karena jaringan/server bermasalah (user TIDAK di-logout). */
+  restoreError: boolean;
+  /** Coba lagi memulihkan sesi tersimpan. */
+  retryRestore: () => Promise<void>;
   signIn: (nim: string, password: string) => Promise<SignInResult>;
   signUp: (data: { nama: string; nim: string; email: string; password: string }) => Promise<SignUpResult>;
   /** Login/daftar dengan Google. Di web, halaman berpindah ke Google sehingga fungsi ini tidak selesai. */
@@ -67,16 +71,22 @@ interface AuthContextValue {
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
+type ProfileResult =
+  | { status: 'ok'; profile: Session }
+  | { status: 'missing' } // server menjawab, tetapi baris profil memang tidak ada
+  | { status: 'error' }; // jaringan/server bermasalah → JANGAN anggap profil tidak ada
+
 /** Ambil profil (nim, nama, role) milik user yang sedang login. */
-async function loadProfile(userId: string): Promise<Session | null> {
+async function loadProfile(userId: string): Promise<ProfileResult> {
   const { data, error } = await supabase
     .from('profiles')
     .select('id, nim, nama, email, role')
     .eq('id', userId)
     .maybeSingle();
 
-  if (error || !data) return null;
-  return data as Session;
+  if (error) return { status: 'error' };
+  if (!data) return { status: 'missing' };
+  return { status: 'ok', profile: data as Session };
 }
 
 const hasIdentity = (user: User, provider: string) =>
@@ -93,23 +103,28 @@ const googleName = (user: User) => {
 type ApplyResult =
   | { status: 'ready'; role: Role }
   | { status: 'needs-profile' }
-  | { status: 'no-profile' };
+  | { status: 'no-profile' }
+  | { status: 'error' };
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
   const [pending, setPending] = useState<PendingProfile | null>(null);
   const [hasPassword, setHasPassword] = useState(true);
   const [loading, setLoading] = useState(true);
+  const [restoreError, setRestoreError] = useState(false);
 
   /**
    * Tentukan keadaan app dari user Supabase yang sedang login:
    * punya profil → sesi aktif; user Google tanpa profil → minta lengkapi data;
-   * selain itu (akun tanpa profil) → keluarkan.
+   * selain itu (akun tanpa profil) → keluarkan. Jika profil gagal dimuat karena jaringan → status 'error'
+   * tanpa mengeluarkan user (sesi tersimpan tetap utuh).
    */
   const applyUser = useCallback(async (user: User): Promise<ApplyResult> => {
     setHasPassword(hasIdentity(user, 'email'));
 
-    const profile = await loadProfile(user.id);
+    const loaded = await loadProfile(user.id);
+    if (loaded.status === 'error') return { status: 'error' };
+    const profile = loaded.status === 'ok' ? loaded.profile : null;
     const isGoogle = hasIdentity(user, 'google');
 
     // Profil lengkap → langsung masuk. User Google dengan NIM sementara dianggap belum lengkap.
@@ -131,15 +146,42 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return { status: 'no-profile' };
   }, []);
 
+  /** Pulihkan sesi tersimpan. Hanya menandai restoreError (tanpa logout) bila penyebabnya jaringan. */
+  const restore = useCallback(async () => {
+    const { data, error } = await supabase.auth.getSession();
+    const user = data.session?.user;
+    if (!user) {
+      setRestoreError(!!error && isAuthRetryableFetchError(error));
+      return;
+    }
+    const result = await applyUser(user);
+    setRestoreError(result.status === 'error');
+  }, [applyUser]);
+
+  const retryRestore = useCallback(async () => {
+    setLoading(true);
+    try {
+      await restore();
+    } catch {
+      setRestoreError(true);
+    } finally {
+      setLoading(false);
+    }
+  }, [restore]);
+
   // Pulihkan sesi yang tersimpan (user tidak perlu login ulang tiap buka aplikasi).
   useEffect(() => {
     let active = true;
 
     (async () => {
-      const { data } = await supabase.auth.getSession();
-      const user = data.session?.user;
-      if (user) await applyUser(user);
-      if (active) setLoading(false);
+      try {
+        await restore();
+      } catch {
+        if (active) setRestoreError(true);
+      } finally {
+        // Selalu matikan loading, kalau tidak layar akan kosong selamanya saat terjadi galat.
+        if (active) setLoading(false);
+      }
     })();
 
     // Token kedaluwarsa / logout dari tempat lain → kosongkan sesi.
@@ -161,7 +203,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       sub.subscription.unsubscribe();
       appState.remove();
     };
-  }, [applyUser]);
+  }, [restore]);
 
   const signIn = useCallback(async (nim: string, password: string): Promise<SignInResult> => {
     const wrong = { ok: false, message: 'NIM atau password salah.' } as const;
@@ -183,11 +225,18 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
 
     // 3. Ambil role dari database (bukan dari input user)
-    const profile = await loadProfile(data.user.id);
-    if (!profile) {
+    const loaded = await loadProfile(data.user.id);
+    if (loaded.status !== 'ok') {
       await supabase.auth.signOut();
-      return { ok: false, message: 'Profil akun tidak ditemukan. Hubungi admin.' };
+      return {
+        ok: false,
+        message:
+          loaded.status === 'error'
+            ? 'Tidak dapat terhubung ke server. Coba lagi.'
+            : 'Profil akun tidak ditemukan. Hubungi admin.',
+      };
     }
+    const profile = loaded.profile;
 
     setHasPassword(true);
     setPending(null);
@@ -230,6 +279,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       if (error || !data.user) return { ok: false, message: 'Gagal membaca akun Google. Coba lagi.' };
 
       const applied = await applyUser(data.user);
+      if (applied.status === 'error') {
+        return { ok: false, message: 'Tidak dapat terhubung ke server. Coba lagi.' };
+      }
       if (applied.status === 'no-profile') {
         return { ok: false, message: 'Profil akun tidak ditemukan. Hubungi admin.' };
       }
@@ -267,14 +319,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       }
 
       const { data } = await supabase.auth.getUser();
-      const profile = data.user ? await loadProfile(data.user.id) : null;
-      if (!profile || isPlaceholderNim(profile.nim)) {
+      const loaded = data.user ? await loadProfile(data.user.id) : null;
+      if (!loaded || loaded.status !== 'ok' || isPlaceholderNim(loaded.profile.nim)) {
         return { ok: false, message: 'Profil belum tersimpan. Silakan coba lagi.' };
       }
 
       setPending(null);
-      setSession(profile);
-      return { ok: true, role: profile.role };
+      setSession(loaded.profile);
+      return { ok: true, role: loaded.profile.role };
     },
     [],
   );
@@ -330,6 +382,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       pending,
       hasPassword,
       loading,
+      restoreError,
+      retryRestore,
       signIn,
       signUp,
       signInWithGoogle,
@@ -344,6 +398,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       pending,
       hasPassword,
       loading,
+      restoreError,
+      retryRestore,
       signIn,
       signUp,
       signInWithGoogle,
