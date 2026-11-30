@@ -60,11 +60,21 @@ function AdminTabs() {
             options={{
               title: item.title,
               tabBarIcon: ({ focused, color, size }) => (
-                <TabBarIcon active={item.active} inactive={item.inactive} focused={focused} color={color} size={size} />
+                <TabBarIcon
+                  active={item.active}
+                  inactive={item.inactive}
+                  focused={focused}
+                  color={typeof color === 'string' ? color : '#0A704A'}
+                  size={size}
+                />
               ),
             }}
           />
         ))}
+        <Tabs.Screen
+          name="rekap-absensi"
+          options={{ tabBarButton: () => null, tabBarItemStyle: { display: 'none' } }}
+        />
       </Tabs>
     </AdminDataProvider>
   );

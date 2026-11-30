@@ -4,7 +4,7 @@ export const Radius = { sm: 10, md: 16, lg: 22, xl: 28, pill: 999 } as const;
 export const Space = { xs: 4, sm: 8, md: 12, lg: 16, xl: 20, xxl: 24 } as const;
 
 /** Tinggi tab bar (di luar safe-area bawah). */
-export const TAB_BAR_HEIGHT = 62;
+export const TAB_BAR_HEIGHT = 76;
 
 const SHADOW_TINT = '#0B3B26'; // bayangan hijau sangat gelap terasa lebih "hidup" daripada hitam
 

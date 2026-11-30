@@ -34,6 +34,23 @@ export async function fetchRecentSessions(): Promise<AdminSession[]> {
   }));
 }
 
+/** Jumlah mahasiswa unik yang sudah absen hari ini menurut waktu lokal perangkat. */
+export async function fetchTodayAttendanceCount(): Promise<number> {
+  const start = new Date();
+  start.setHours(0, 0, 0, 0);
+  const end = new Date(start);
+  end.setDate(end.getDate() + 1);
+
+  const { data, error } = await supabase
+    .from('attendances')
+    .select('nim')
+    .gte('scanned_at', start.toISOString())
+    .lt('scanned_at', end.toISOString());
+  if (error) throw new Error(error.message);
+
+  return new Set((data ?? []).map((attendance) => attendance.nim)).size;
+}
+
 /** Buka sesi yang dimulai SEKARANG (jam server). Mengembalikan id sesi. */
 export async function createSession(input: {
   kegiatan: string;

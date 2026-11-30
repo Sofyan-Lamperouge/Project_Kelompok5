@@ -1,24 +1,60 @@
-import React from 'react';
+import React, { useCallback, useState } from 'react';
 import { StyleSheet, View, TouchableOpacity, Text } from 'react-native';
-import { useRouter } from 'expo-router';
+import { useFocusEffect, useRouter } from 'expo-router';
 import { useAdminData } from '../../context/AdminDataContext';
 import { DASHBOARD_COUNTS } from '../../data/admin-dashboard';
 import { computeOverallStats } from '../../data/buildings';
+import { fetchTodayAttendanceCount } from '../../services/attendance-admin-service';
+import { ErrorBanner } from '../molecules/ErrorBanner';
 
 export function AdminKpiGrid() {
   const router = useRouter();
   const { requests, complaints, buildings } = useAdminData();
+  const [absensiHadir, setAbsensiHadir] = useState<number | null>(null);
+  const [absensiError, setAbsensiError] = useState<string | null>(null);
+  const [attendanceRetry, setAttendanceRetry] = useState(0);
 
   const pengajuanMenunggu = requests.filter((r) => r.status === 'menunggu').length;
   const pengaduanBaru = complaints.filter((c) => c.status === 'baru').length;
   const residents = computeOverallStats(buildings).occupied;
-  const { absensiHadir } = DASHBOARD_COUNTS;
-  const attendance = residents > 0 ? Math.round((absensiHadir / residents) * 100) : 0;
+  const attendance = absensiHadir !== null && residents > 0
+    ? Math.round((absensiHadir / residents) * 100)
+    : null;
+
+  useFocusEffect(
+    useCallback(() => {
+      let active = true;
+      setAbsensiHadir(null);
+      setAbsensiError(null);
+
+      void fetchTodayAttendanceCount()
+        .then((count) => {
+          if (active) setAbsensiHadir(count);
+        })
+        .catch((error: unknown) => {
+          if (active) {
+            setAbsensiError(error instanceof Error ? error.message : 'Gagal memuat data absensi.');
+          }
+        });
+
+      return () => {
+        active = false;
+      };
+    }, [attendanceRetry]),
+  );
 
   return (
     <View style={styles.section}>
       <Text style={styles.overline}>HARI INI</Text>
       <Text style={styles.title}>Perlu Perhatian</Text>
+      {absensiError ? (
+        <ErrorBanner
+          title="Data absensi belum bisa dimuat"
+          message={absensiError}
+          actionLabel="Coba lagi"
+          onPressAction={() => setAttendanceRetry((retry) => retry + 1)}
+        />
+      ) : null}
 
       <View style={styles.grid}>
         {/* CARD 1: PENGAJUAN */}
@@ -47,13 +83,15 @@ export function AdminKpiGrid() {
         <TouchableOpacity
           style={styles.card}
           activeOpacity={0.7}
-          onPress={() => router.push('/rekap-absensi')}
+          onPress={() => router.push('/(admin)/rekap-absensi')}
         >
           <Text style={styles.cardLabel}>Absensi Hari Ini</Text>
-          <Text style={styles.cardValue}>
-            {absensiHadir}/{residents}
+          <Text style={styles.cardValue} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>
+            {absensiHadir === null ? `—/${residents}` : `${absensiHadir}/${residents}`}
           </Text>
-          <Text style={styles.cardHint}>{attendance}% hadir</Text>
+          <Text style={styles.cardHint}>
+            {attendance === null ? 'Memuat data...' : `${attendance}% hadir`}
+          </Text>
         </TouchableOpacity>
 
         {/* CARD 4: VERIFIKASI */}

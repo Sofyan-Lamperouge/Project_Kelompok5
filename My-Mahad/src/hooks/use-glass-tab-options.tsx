@@ -20,7 +20,7 @@ export function useGlassTabOptions(): TabScreenOptions {
     headerShown: false,
     tabBarActiveTintColor: Colors.primary,
     tabBarInactiveTintColor: Colors.textSecondary,
-    tabBarLabelStyle: { fontSize: 10, fontWeight: '700' },
+    tabBarLabelStyle: { fontSize: 9, fontWeight: '700' },
     tabBarStyle: {
       position: 'absolute',
       left: 0,
