@@ -8,6 +8,7 @@ export interface TodayItem extends TutorSchedule {
 
 export function useTutors() {
   const [tutors, setTutors] = useState<Tutor[]>([]);
+  const [query, setQuery] = useState('');
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -53,8 +54,17 @@ export function useTutors() {
     [tutors, today],
   );
 
+  /** Daftar tutor setelah disaring nama (tidak peka huruf besar/kecil). */
+  const filteredTutors = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return q ? tutors.filter((t) => t.nama.toLowerCase().includes(q)) : tutors;
+  }, [tutors, query]);
+
   return {
     tutors,
+    filteredTutors,
+    query,
+    setQuery,
     today,
     todayItems,
     loading,
