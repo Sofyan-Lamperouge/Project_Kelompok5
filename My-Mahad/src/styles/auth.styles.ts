@@ -22,12 +22,12 @@ export const authStyles = StyleSheet.create({
     width: 100,
     height: 100,
     borderRadius: 50,
-    backgroundColor: Colors.cardBg,
+    backgroundColor: Colors.card,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 16,
     borderWidth: 1,
-    borderColor: Colors.cardBgLight,
+    borderColor: Colors.border,
   },
   title: {
     fontSize: 22,
@@ -43,11 +43,11 @@ export const authStyles = StyleSheet.create({
 
   // ===== Card form =====
   card: {
-    backgroundColor: Colors.cardBg,
+    backgroundColor: Colors.card,
     borderRadius: 20,
     padding: 20,
     borderWidth: 1,
-    borderColor: Colors.cardBgLight,
+    borderColor: Colors.border,
   },
   label: {
     fontSize: 12,
@@ -65,7 +65,7 @@ export const authStyles = StyleSheet.create({
     height: 52,
     marginBottom: 16,
     borderWidth: 1,
-    borderColor: Colors.cardBgLight,
+    borderColor: Colors.border,
   },
   // Dipakai register: border merah + jarak bawah lebih kecil agar pesan error menempel
   inputWrapError: {
@@ -94,7 +94,7 @@ export const authStyles = StyleSheet.create({
     marginLeft: 4,
   },
   success: {
-    color: Colors.secondary,
+    color: Colors.primary,
     fontSize: 13,
     fontWeight: '600',
     textAlign: 'center',
@@ -137,7 +137,7 @@ export const authStyles = StyleSheet.create({
   line: {
     flex: 1,
     height: 1,
-    backgroundColor: Colors.cardBgLight,
+    backgroundColor: Colors.border,
   },
   orText: {
     fontSize: 12,

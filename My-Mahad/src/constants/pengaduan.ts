@@ -1,24 +1,13 @@
-
-/**
- * Daftar jenis fasilitas yang dapat dipilih
- * oleh pengguna saat membuat pengaduan.
- */
 export const JENIS_BARANG = [
-   'Lampu',
-  'AC / Kipas',
   'Tempat Tidur',
+  'Meja Belajar',
   'Pintu / Jendela',
-  'Meja / Kursi',
+  'Lemari',
+  'Lampu',
   'Kamar Mandi',
   'Lainnya',
-];
+] as const;
 
-/**
- * Pilihan khusus untuk jenis fasilitas lainnya.
- */
 export const LAINNYA_LABEL = 'Lainnya';
 
-/**
- * Batas maksimal karakter deskripsi pengaduan.
- */
 export const MAX_DESKRIPSI = 200;

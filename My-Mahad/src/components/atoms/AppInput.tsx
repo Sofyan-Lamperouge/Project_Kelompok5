@@ -13,7 +13,7 @@ export interface AppInputProps extends TextInputProps {
 }
 
 /** Input dengan ikon, border yang beranimasi saat fokus, dan state error. */
-export const AppInput = forwardRef<TextInput, AppInputProps>(function AppInput(
+export const AppInput = forwardRef<React.ComponentRef<typeof TextInput>, AppInputProps>(function AppInput(
   { iconName, error = false, rightElement, containerStyle, onFocus, onBlur, style, ...rest },
   ref,
 ) {

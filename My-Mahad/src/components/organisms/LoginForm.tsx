@@ -4,7 +4,7 @@ import { Colors } from '../../styles/colors';
 import { Role } from '../../context/AuthContext';
 import { LoginField, useLoginForm } from '../../hooks/use-login-form';
 import { useShake } from '../../hooks/use-shake';
-import { ActionButton } from '../atoms/ActionButton'; // <-- Ubah ke ActionButton
+import { AppButton } from '../atoms/AppButton';
 import { AppText } from '../atoms/AppText';
 import { FadeInView } from '../atoms/FadeInView';
 import { FormField } from '../molecules/FormField';
@@ -21,11 +21,11 @@ export function LoginForm({ onSuccess, onPressForgot }: LoginFormProps) {
   const { values, errors, formError, loading, isFormValid, setValue, blurField, submit } =
     useLoginForm();
   const { shake, runShake } = useShake();
-  const inputs = useRef<Partial<Record<LoginField, TextInput | null>>>({});
+  const inputs = useRef<Partial<Record<LoginField, React.ComponentRef<typeof TextInput> | null>>>({});
 
   const handleSubmit = useCallback(async () => {
     const result = await submit();
-    if (result.ok && result.role) {
+    if (result.ok) {
       Keyboard.dismiss();
       onSuccess(result.role);
       return;
@@ -97,7 +97,7 @@ export function LoginForm({ onSuccess, onPressForgot }: LoginFormProps) {
       ) : null}
 
       <FadeInView delay={BASE_DELAY + STAGGER * 2} distance={16} style={styles.button}>
-        <ActionButton // <-- Ubah dari AppButton ke ActionButton
+        <AppButton
           label="Masuk"
           iconName="arrow-right"
           fullWidth

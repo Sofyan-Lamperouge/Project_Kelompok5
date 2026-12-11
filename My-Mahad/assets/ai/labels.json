@@ -1,0 +1,16 @@
+{
+  "jenis": {
+    "Tempat Tidur": 0,
+    "Meja Belajar": 1,
+    "Pintu / Jendela": 2,
+    "Lemari": 3,
+    "Lampu": 4,
+    "Kamar Mandi": 5,
+    "Lainnya": 6
+  },
+  "prioritas": {
+    "rendah": 0,
+    "sedang": 1,
+    "tinggi": 2
+  }
+}

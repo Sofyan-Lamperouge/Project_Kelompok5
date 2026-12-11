@@ -148,7 +148,7 @@ export default function RiwayatPengaduan({
             <View style={styles.cardHeader}>
               <View style={styles.titleContainer}>
                 <Text style={styles.jenisText}>
-                  {item.jenis}
+                  {item.jenis === 'Lainnya' && item.jenis_lainnya ? `Lainnya · ${item.jenis_lainnya}` : item.jenis}
                 </Text>
 
                 <Text style={styles.dateText}>

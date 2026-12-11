@@ -36,7 +36,7 @@ export default function LengkapiDataScreen() {
   const [touched, setTouched] = useState({ nama: false, nim: false });
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState('');
-  const nimRef = useRef<TextInput | null>(null);
+  const nimRef = useRef<React.ComponentRef<typeof TextInput> | null>(null);
 
   const errors = {
     nama: touched.nama ? validateNama(nama) : undefined,

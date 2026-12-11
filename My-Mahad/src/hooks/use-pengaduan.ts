@@ -4,6 +4,7 @@ import { Alert } from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
 
 import { createComplaint } from '../services/complaints-service';
+import { useAIPengaduan } from './use-ai-pengaduan';
 import { useAuth } from '../context/AuthContext';
 import { supabase } from '../lib/supabase';
 
@@ -13,13 +14,22 @@ const MAX_PHOTO_SIZE = 5 * 1024 * 1024; // 5 MB
 export function usePengaduan() {
   const { session } = useAuth();
   const isSubmitting = useRef(false);
+  const ai = useAIPengaduan();
+  const descriptionRef = useRef('');
 
   const [jenisBarang, setJenisBarang] = useState('');
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [jenisBarangLainnya, setJenisBarangLainnya] = useState('');
 
   const [lokasi, setLokasi] = useState('');
-  const [deskripsi, setDeskripsi] = useState('');
+  const [deskripsi, setDeskripsiState] = useState('');
+
+  const setDeskripsi = (value: string) => {
+    if (isSubmitting.current) return;
+    if (descriptionRef.current.trim() !== value.trim()) ai.reset();
+    descriptionRef.current = value;
+    setDeskripsiState(value);
+  };
   const [foto, setFoto] = useState<string | null>(null);
 
   const [loading, setLoading] = useState(false);
@@ -38,6 +48,17 @@ export function usePengaduan() {
       setJenisBarangLainnya('');
       setErrorJenisBarangLainnya('');
     }
+  };
+
+  const analisisPengaduan = async () => {
+    if (isSubmitting.current) return null;
+    return ai.analyze(descriptionRef.current);
+  };
+
+  const gunakanRekomendasiJenis = () => {
+    if (isSubmitting.current) return;
+    if (!ai.result || !ai.isResultCurrent(descriptionRef.current)) return;
+    handlePilihJenis(ai.result.jenis.label);
   };
 
   const pilihFoto = async () => {
@@ -113,7 +134,9 @@ export function usePengaduan() {
     setDropdownOpen(false);
     setJenisBarangLainnya('');
     setLokasi('');
-    setDeskripsi('');
+    descriptionRef.current = '';
+    setDeskripsiState('');
+    ai.reset();
     setFoto(null);
 
     setErrorJenisBarang('');
@@ -170,6 +193,11 @@ export function usePengaduan() {
       return;
     }
 
+    const submittedDescription = deskripsi.trim();
+    const aiSnapshot = ai.isResultCurrent(submittedDescription)
+      ? ai.result
+      : null;
+
     isSubmitting.current = true;
 
     const jenis = jenisBarang === 'Lainnya'
@@ -192,8 +220,10 @@ export function usePengaduan() {
         nim: session.nim,
         user_id: session.id,
         jenis,
+        jenis_lainnya: jenis === 'Lainnya' ? jenisBarangLainnya.trim() : null,
         lokasi: lokasi.trim(),
-        deskripsi: deskripsi.trim(),
+        deskripsi: submittedDescription,
+        ai: aiSnapshot,
         foto_path: uploadedFotoPath,
       });
 
@@ -253,5 +283,8 @@ export function usePengaduan() {
     pilihFoto,
     kirimPengaduan,
     resetForm,
+    ai,
+    analisisPengaduan,
+    gunakanRekomendasiJenis,
   };
 }

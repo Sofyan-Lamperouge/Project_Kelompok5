@@ -44,7 +44,6 @@ export default function PengaduanScreen() {
     <View style={styles.container}>
       <StatusBar
         barStyle="dark-content"
-        backgroundColor={Colors.surface}
       />
 
       <ScrollView
@@ -73,6 +72,9 @@ export default function PengaduanScreen() {
               deskripsi={pengaduan.deskripsi}
               foto={pengaduan.foto}
               loading={pengaduan.loading}
+              ai={pengaduan.ai}
+              analisisPengaduan={pengaduan.analisisPengaduan}
+              gunakanRekomendasiJenis={pengaduan.gunakanRekomendasiJenis}
 
               errorJenisBarang={pengaduan.errorJenisBarang}
               errorJenisBarangLainnya={pengaduan.errorJenisBarangLainnya}

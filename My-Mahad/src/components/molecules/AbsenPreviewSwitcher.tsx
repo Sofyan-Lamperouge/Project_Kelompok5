@@ -3,7 +3,7 @@ import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Colors } from '../../styles/colors';
 import { Radius } from '../../styles/tokens';
 import { AppText } from '../atoms/AppText';
-import type { PreviewMode } from '../../hooks/use-absen';
+type PreviewMode = 'inside' | 'berhasil' | 'gagal' | 'empty' | 'outside' | 'denied' | 'error' | 'checking';
 
 const MODES: { mode: PreviewMode; label: string }[] = [
   { mode: 'inside', label: 'Di dalam gedung' },

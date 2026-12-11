@@ -1,0 +1,631 @@
+﻿text,kategori,prioritas,group_id,source
+"min, lemari ada noda kecil.",Lemari,rendah,V2_C3_rendah_G02,sintetis
+mohon bantuannya karena karpet kamar sedikit bernoda.,Lainnya,rendah,V2_C6_rendah_G10,sintetis
+"mau lapor, kepala ranjang berat hampir jatuh ke penghuni.",Tempat Tidur,tinggi,V2_C0_tinggi_G12,sintetis
+"mau lapor, rel laci meja bengkok.",Meja Belajar,sedang,V2_C1_sedang_G05,sintetis
+"mau lapor, cat rangka tempat tidur mengelupas.",Tempat Tidur,rendah,V2_C0_rendah_G01,sintetis
+tempat tidur ambruk saat digunakan,Tempat Tidur,tinggi,V2_C0_tinggi_G03,sintetis
+"min, motif kayu meja mulai hilang.",Meja Belajar,rendah,V2_C1_rendah_G11,sintetis
+"motif kayu meja mulai hilang, mohon dibantu.",Meja Belajar,rendah,V2_C1_rendah_G11,sintetis
+"tolong dicek, bingkai cermin kamar mandi kusam.",Kamar Mandi,rendah,V2_C5_rendah_G08,sintetis
+"tolong dicek, karpet kamar sedikit bernoda.",Lainnya,rendah,V2_C6_rendah_G10,sintetis
+"min, lapisan luar lemari menguning.",Lemari,rendah,V2_C3_rendah_G14,sintetis
+"min, kabel lampu terbuka dan dapat tersentuh.",Lampu,tinggi,V2_C4_tinggi_G07,sintetis
+"tolong dicek, rak lemari berdebu.",Lemari,rendah,V2_C3_rendah_G07,sintetis
+ventilasi kamar mandi tidak berfungsi dan ruangan lembap,Kamar Mandi,sedang,V2_C5_sedang_G12,sintetis
+"permisi kak, karpet kamar agak bernoda.",Lainnya,rendah,V2_C6_rendah_G10,sintetis
+"min, selang shower bocor agak.",Kamar Mandi,sedang,V2_C5_sedang_G07,sintetis
+"min, meja belajar hampir roboh menimpa kaki.",Meja Belajar,tinggi,V2_C1_tinggi_G00,sintetis
+"rak sabun terlepas tanpa bagian tajam, mohon dibantu.",Kamar Mandi,sedang,V2_C5_sedang_G08,sintetis
+"permisi kak, pintu kamar nggak bisa dibuka dari dalam.",Pintu / Jendela,tinggi,V2_C2_tinggi_G00,sintetis
+mohon bantuannya karena jahitan kasur terbuka dan busa keluar.,Tempat Tidur,sedang,V2_C0_sedang_G14,sintetis
+"minta tolong ya, pemanas air kmr mandi menyetrum pengguna.",Kamar Mandi,tinggi,V2_C5_tinggi_G10,sintetis
+"permisi kak, kipas angin nggak berputar.",Lainnya,sedang,V2_C6_sedang_G00,sintetis
+"minta tolong ya, wastafel berat terlepas dari dinding.",Kamar Mandi,tinggi,V2_C5_tinggi_G06,sintetis
+"lmpu kmr mandi mati tetapi penerangan cadangan tersedia, mohon dibantu.",Lampu,sedang,V2_C4_sedang_G11,sintetis
+"permisi kak, lemari ada noda kecil.",Lemari,rendah,V2_C3_rendah_G02,sintetis
+"pintu kmr sulit ditutup namun kunci berfungsi, mohon dibantu.",Pintu / Jendela,sedang,V2_C2_sedang_G03,sintetis
+kabel listrik terbuka dan menyetrum penghuni,Lainnya,tinggi,V2_C6_tinggi_G04,sintetis
+mohon bantuannya karena kabel lampu terbuka dan dapat tersentuh.,Lampu,tinggi,V2_C4_tinggi_G07,sintetis
+"mau lapor, kaki meja retak parah dan tidak mampu menahan beban.",Meja Belajar,tinggi,V2_C1_tinggi_G06,sintetis
+"pak/bu, lampu sedikit terlalu terang namun masih nyaman.",Lampu,rendah,V2_C4_rendah_G13,sintetis
+"pak/bu, air masuk ke fitting lampu yang masih bertegangan.",Lampu,tinggi,V2_C4_tinggi_G11,sintetis
+"tolong dicek, kipas angin tidak berputar.",Lainnya,sedang,V2_C6_sedang_G00,sintetis
+saya ingin melaporkan bahwa meja belajar hampir roboh menimpa kaki.,Meja Belajar,tinggi,V2_C1_tinggi_G00,sintetis
+"minta tolong ya, lmpu hias gak sesuai warna yg diinginkan.",Lampu,rendah,V2_C4_rendah_G11,sintetis
+"pak/bu, rangka tempat tidur hampir roboh.",Tempat Tidur,tinggi,V2_C0_tinggi_G00,sintetis
+"permisi kak, lapisan dekoratif dipan terkelupas.",Tempat Tidur,rendah,V2_C0_rendah_G13,sintetis
+saya ingin melaporkan bahwa lapisan dekoratif dipan terkelupas.,Tempat Tidur,rendah,V2_C0_rendah_G13,sintetis
+saya ingin melaporkan bahwa stiker nomor pada pintu terkelupas.,Pintu / Jendela,rendah,V2_C2_rendah_G05,sintetis
+saya ingin melaporkan bahwa jahitan kasur terbuka dan busa keluar.,Tempat Tidur,sedang,V2_C0_sedang_G14,sintetis
+rak lemari berdebu,Lemari,rendah,V2_C3_rendah_G07,sintetis
+"tolong dicek, magnet penutup lemari tidak berfungsi.",Lemari,sedang,V2_C3_sedang_G11,sintetis
+"tolong dicek, meja tidak rata sehingga laptop sulit diletakkan.",Meja Belajar,sedang,V2_C1_sedang_G09,sintetis
+jendela tidak bisa ditutup rapat tetapi penguncian aman,Pintu / Jendela,sedang,V2_C2_sedang_G11,sintetis
+"mau lapor, lapisan dekoratif dipan terkelupas.",Tempat Tidur,rendah,V2_C0_rendah_G13,sintetis
+"min, rangka tempat tidur hampir roboh.",Tempat Tidur,tinggi,V2_C0_tinggi_G00,sintetis
+"minta tolong ya, kipas plafon terlepas dan hampir jatuh.",Lainnya,tinggi,V2_C6_tinggi_G05,sintetis
+"papan informasi lepas namun sdh diamankan, mohon dibantu.",Lainnya,sedang,V2_C6_sedang_G12,sintetis
+"mau lapor, kaca lemari pecah dan berserakan.",Lemari,tinggi,V2_C3_tinggi_G01,sintetis
+"min, warna meja belajar nggak merata.",Meja Belajar,rendah,V2_C1_rendah_G04,sintetis
+"min, ukuran kasur nggak pas dengan dipan.",Tempat Tidur,sedang,V2_C0_sedang_G11,sintetis
+"mau lapor, lubang intip pintu buram sehingga sulit digunakan.",Pintu / Jendela,sedang,V2_C2_sedang_G13,sintetis
+"minta tolong ya, kusen jendela berdebu.",Pintu / Jendela,rendah,V2_C2_rendah_G13,sintetis
+"pak/bu, rak sabun terlepas tanpa bagian tajam.",Kamar Mandi,sedang,V2_C5_sedang_G08,sintetis
+"minta tolong ya, ukuran kasur gak pas dengan dipan.",Tempat Tidur,sedang,V2_C0_sedang_G11,sintetis
+"minta tolong ya, meja belajar hampir roboh menimpa kaki.",Meja Belajar,tinggi,V2_C1_tinggi_G00,sintetis
+saya ingin melaporkan bahwa pemanas air kamar mandi menyetrum pengguna.,Kamar Mandi,tinggi,V2_C5_tinggi_G10,sintetis
+"min, karpet kamar agak bernoda.",Lainnya,rendah,V2_C6_rendah_G10,sintetis
+"permisi kak, rangka tempat tidur hampir roboh.",Tempat Tidur,tinggi,V2_C0_tinggi_G00,sintetis
+lemari terdapat noda kecil,Lemari,rendah,V2_C3_rendah_G02,sintetis
+"lubang intip pintu buram sehingga sulit digunakan, mohon dibantu.",Pintu / Jendela,sedang,V2_C2_sedang_G13,sintetis
+"tolong dicek, alas ranjang melengkung dan mengganggu tidur.",Tempat Tidur,sedang,V2_C0_sedang_G09,sintetis
+saya ingin melaporkan bahwa magnet penutup lemari tidak berfungsi.,Lemari,sedang,V2_C3_sedang_G11,sintetis
+"tolong dicek, kabel listrik terbuka dan menyetrum penghuni.",Lainnya,tinggi,V2_C6_tinggi_G04,sintetis
+pintu bilik mandi macet dan penghuni terjebak,Kamar Mandi,tinggi,V2_C5_tinggi_G12,sintetis
+mohon bantuannya karena ukuran kasur tidak pas dengan dipan.,Tempat Tidur,sedang,V2_C0_sedang_G11,sintetis
+saya ingin melaporkan bahwa pintu bilik mandi macet dan penghuni terjebak.,Kamar Mandi,tinggi,V2_C5_tinggi_G12,sintetis
+"min, lampu hias nggak sesuai warna yang diinginkan.",Lampu,rendah,V2_C4_rendah_G11,sintetis
+"mau lapor, pelapis kursi berubah warna.",Lainnya,rendah,V2_C6_rendah_G11,sintetis
+saya ingin melaporkan bahwa papan informasi lepas namun sudah diamankan.,Lainnya,sedang,V2_C6_sedang_G12,sintetis
+rak sepatu bengkok dan sulit dipakai,Lainnya,sedang,V2_C6_sedang_G06,sintetis
+wastafel berat terlepas dari dinding,Kamar Mandi,tinggi,V2_C5_tinggi_G06,sintetis
+saya ingin melaporkan bahwa tempat tidur ambruk saat digunakan.,Tempat Tidur,tinggi,V2_C0_tinggi_G03,sintetis
+rak berat di atas meja hampir jatuh,Meja Belajar,tinggi,V2_C1_tinggi_G05,sintetis
+"min, rak lemari berdebu.",Lemari,rendah,V2_C3_rendah_G07,sintetis
+"min, gagang keran kusam tetapi berfungsi.",Kamar Mandi,rendah,V2_C5_rendah_G10,sintetis
+"minta tolong ya, bingkai lmpu berubah warna.",Lampu,rendah,V2_C4_rendah_G05,sintetis
+"mau lapor, sekat lemari lepas dan barang sulit ditata.",Lemari,sedang,V2_C3_sedang_G12,sintetis
+"mau lapor, lampu kamar mandi mati tetapi penerangan cadangan tersedia.",Lampu,sedang,V2_C4_sedang_G11,sintetis
+saya ingin melaporkan bahwa lapisan meja sedikit mengelupas tanpa bagian tajam.,Meja Belajar,rendah,V2_C1_rendah_G03,sintetis
+"tolong dicek, lapisan dekoratif dipan terkelupas.",Tempat Tidur,rendah,V2_C0_rendah_G13,sintetis
+saya ingin melaporkan bahwa ventilasi kamar mandi tidak berfungsi dan ruangan lembap.,Kamar Mandi,sedang,V2_C5_sedang_G12,sintetis
+papan informasi lepas namun sudah diamankan,Lainnya,sedang,V2_C6_sedang_G12,sintetis
+"tolong dicek, stiker nomor pada pintu terkelupas.",Pintu / Jendela,rendah,V2_C2_rendah_G05,sintetis
+"pak/bu, ada bekas stiker pada dinding kamar.",Lainnya,rendah,V2_C6_rendah_G14,sintetis
+"pak/bu, sekat lemari lepas dan barang sulit ditata.",Lemari,sedang,V2_C3_sedang_G12,sintetis
+mohon bantuannya karena pintu kamar tidak bisa dibuka dari dalam.,Pintu / Jendela,tinggi,V2_C2_tinggi_G00,sintetis
+"permisi kak, papan informasi lepas namun udah diamankan.",Lainnya,sedang,V2_C6_sedang_G12,sintetis
+"tolong dicek, wastafel berat terlepas dari dinding.",Kamar Mandi,tinggi,V2_C5_tinggi_G06,sintetis
+kaca lemari pecah dan berserakan,Lemari,tinggi,V2_C3_tinggi_G01,sintetis
+"min, lapisan meja agak mengelupas tanpa bagian tajam.",Meja Belajar,rendah,V2_C1_rendah_G03,sintetis
+mohon bantuannya karena wastafel berat terlepas dari dinding.,Kamar Mandi,tinggi,V2_C5_tinggi_G06,sintetis
+mohon bantuannya karena tempat tidur ambruk saat digunakan.,Tempat Tidur,tinggi,V2_C0_tinggi_G03,sintetis
+"tolong dicek, lampu hias tidak sesuai warna yang diinginkan.",Lampu,rendah,V2_C4_rendah_G11,sintetis
+"mau lapor, motif kayu meja mulai hilang.",Meja Belajar,rendah,V2_C1_rendah_G11,sintetis
+"tolong dicek, gagang keran kusam tetapi berfungsi.",Kamar Mandi,rendah,V2_C5_rendah_G10,sintetis
+"mau lapor, ukuran kasur tidak pas dengan dipan.",Tempat Tidur,sedang,V2_C0_sedang_G11,sintetis
+mohon bantuannya karena lampu sedikit terlalu terang namun masih nyaman.,Lampu,rendah,V2_C4_rendah_G13,sintetis
+saya ingin melaporkan bahwa bingkai lampu berubah warna.,Lampu,rendah,V2_C4_rendah_G05,sintetis
+"mau lapor, papan informasi lepas namun sudah diamankan.",Lainnya,sedang,V2_C6_sedang_G12,sintetis
+mohon bantuannya karena pemanas air kamar mandi menyetrum pengguna.,Kamar Mandi,tinggi,V2_C5_tinggi_G10,sintetis
+mohon bantuannya karena pintu darurat macet saat hendak digunakan.,Pintu / Jendela,tinggi,V2_C2_tinggi_G11,sintetis
+rak sabun terlepas tanpa bagian tajam,Kamar Mandi,sedang,V2_C5_sedang_G08,sintetis
+lubang intip pintu buram sehingga sulit digunakan,Pintu / Jendela,sedang,V2_C2_sedang_G13,sintetis
+mohon bantuannya karena papan informasi lepas namun sudah diamankan.,Lainnya,sedang,V2_C6_sedang_G12,sintetis
+"min, pintu kamar nggak bisa dibuka dari dalam.",Pintu / Jendela,tinggi,V2_C2_tinggi_G00,sintetis
+"minta tolong ya, kaki meja retak parah dan gak mampu menahan beban.",Meja Belajar,tinggi,V2_C1_tinggi_G06,sintetis
+"ada bekas stiker pada dinding kmr, mohon dibantu.",Lainnya,rendah,V2_C6_rendah_G14,sintetis
+"minta tolong ya, rak sepatu bengkok dan sulit dipakai.",Lainnya,sedang,V2_C6_sedang_G06,sintetis
+"pemanas air kmr mandi menyetrum pengguna, mohon dibantu.",Kamar Mandi,tinggi,V2_C5_tinggi_G10,sintetis
+"mau lapor, lampu sedikit terlalu terang namun masih nyaman.",Lampu,rendah,V2_C4_rendah_G13,sintetis
+"panel listrik mengeluarkan asap, mohon dibantu.",Lainnya,tinggi,V2_C6_tinggi_G12,sintetis
+saya ingin melaporkan bahwa lapisan luar lemari menguning.,Lemari,rendah,V2_C3_rendah_G14,sintetis
+"jendela gak bsa ditutup rapat tetapi penguncian aman, mohon dibantu.",Pintu / Jendela,sedang,V2_C2_sedang_G11,sintetis
+"minta tolong ya, jendela gak bsa ditutup rapat tetapi penguncian aman.",Pintu / Jendela,sedang,V2_C2_sedang_G11,sintetis
+"minta tolong ya, lubang intip pintu buram sehingga sulit digunakan.",Pintu / Jendela,sedang,V2_C2_sedang_G13,sintetis
+saya ingin melaporkan bahwa pintu lemari menjepit jari hingga terluka.,Lemari,tinggi,V2_C3_tinggi_G12,sintetis
+mohon bantuannya karena panel listrik mengeluarkan asap.,Lainnya,tinggi,V2_C6_tinggi_G12,sintetis
+mohon bantuannya karena ventilasi kamar mandi tidak berfungsi dan ruangan lembap.,Kamar Mandi,sedang,V2_C5_sedang_G12,sintetis
+saya ingin melaporkan bahwa meja tidak rata sehingga laptop sulit diletakkan.,Meja Belajar,sedang,V2_C1_sedang_G09,sintetis
+mohon bantuannya karena lapisan dekoratif dipan terkelupas.,Tempat Tidur,rendah,V2_C0_rendah_G13,sintetis
+"cat rangka tempat tidur mengelupas, mohon dibantu.",Tempat Tidur,rendah,V2_C0_rendah_G01,sintetis
+"lapisan luar lemari menguning, mohon dibantu.",Lemari,rendah,V2_C3_rendah_G14,sintetis
+lampu kamar mandi mati tetapi penerangan cadangan tersedia,Lampu,sedang,V2_C4_sedang_G11,sintetis
+"minta tolong ya, karpet kmr sedikit bernoda.",Lainnya,rendah,V2_C6_rendah_G10,sintetis
+"permisi kak, ukuran kasur nggak pas dengan dipan.",Tempat Tidur,sedang,V2_C0_sedang_G11,sintetis
+"tolong dicek, rel laci meja bengkok.",Meja Belajar,sedang,V2_C1_sedang_G05,sintetis
+"permisi kak, kabel listrik terbuka dan menyetrum penghuni.",Lainnya,tinggi,V2_C6_tinggi_G04,sintetis
+"tolong dicek, rak sabun terlepas tanpa bagian tajam.",Kamar Mandi,sedang,V2_C5_sedang_G08,sintetis
+"min, lapisan dekoratif dipan terkelupas.",Tempat Tidur,rendah,V2_C0_rendah_G13,sintetis
+saya ingin melaporkan bahwa sekat laci meja rusak.,Meja Belajar,sedang,V2_C1_sedang_G12,sintetis
+mohon bantuannya karena pintu lemari besar hampir jatuh.,Lemari,tinggi,V2_C3_tinggi_G02,sintetis
+"min, kepala ranjang berat hampir jatuh ke penghuni.",Tempat Tidur,tinggi,V2_C0_tinggi_G12,sintetis
+"mau lapor, jahitan kasur terbuka dan busa keluar.",Tempat Tidur,sedang,V2_C0_sedang_G14,sintetis
+sekat laci meja rusak,Meja Belajar,sedang,V2_C1_sedang_G12,sintetis
+"pak/bu, rak lemari berdebu.",Lemari,rendah,V2_C3_rendah_G07,sintetis
+"permisi kak, pintu darurat macet saat hendak digunakan.",Pintu / Jendela,tinggi,V2_C2_tinggi_G11,sintetis
+"minta tolong ya, pintu darurat macet pas hendak digunakan.",Pintu / Jendela,tinggi,V2_C2_tinggi_G11,sintetis
+"mau lapor, rak sepatu bengkok dan sulit dipakai.",Lainnya,sedang,V2_C6_sedang_G06,sintetis
+saya ingin melaporkan bahwa bingkai cermin kamar mandi kusam.,Kamar Mandi,rendah,V2_C5_rendah_G08,sintetis
+"tolong dicek, pintu lemari menjepit jari hingga terluka.",Lemari,tinggi,V2_C3_tinggi_G12,sintetis
+"jahitan kasur terbuka dan busa keluar, mohon dibantu.",Tempat Tidur,sedang,V2_C0_sedang_G14,sintetis
+"rak sepatu bengkok dan sulit dipakai, mohon dibantu.",Lainnya,sedang,V2_C6_sedang_G06,sintetis
+"minta tolong ya, pintu kmr gak bsa dibuka dari dalam.",Pintu / Jendela,tinggi,V2_C2_tinggi_G00,sintetis
+"min, kaca lemari pecah dan berserakan.",Lemari,tinggi,V2_C3_tinggi_G01,sintetis
+"mau lapor, ada bekas stiker pada dinding kamar.",Lainnya,rendah,V2_C6_rendah_G14,sintetis
+"sekat laci meja rusak, mohon dibantu.",Meja Belajar,sedang,V2_C1_sedang_G12,sintetis
+"pak/bu, pintu lemari besar hampir jatuh.",Lemari,tinggi,V2_C3_tinggi_G02,sintetis
+saya ingin melaporkan bahwa gagang lemari terlepas.,Lemari,sedang,V2_C3_sedang_G06,sintetis
+"tolong dicek, lampu membaca mati dan mengganggu belajar.",Lampu,sedang,V2_C4_sedang_G05,sintetis
+"tolong dicek, gagang lemari terlepas.",Lemari,sedang,V2_C3_sedang_G06,sintetis
+"ventilasi kmr mandi gak berfungsi dan ruangan lembap, mohon dibantu.",Kamar Mandi,sedang,V2_C5_sedang_G12,sintetis
+"minta tolong ya, warna meja belajar gak merata.",Meja Belajar,rendah,V2_C1_rendah_G04,sintetis
+"min, jendela nggak bisa ditutup rapat tetapi penguncian aman.",Pintu / Jendela,sedang,V2_C2_sedang_G11,sintetis
+"min, lampu mati sendiri setelah beberapa menit tanpa panas atau asap.",Lampu,sedang,V2_C4_sedang_G07,sintetis
+saya ingin melaporkan bahwa lampu kamar mandi mati tetapi penerangan cadangan tersedia.,Lampu,sedang,V2_C4_sedang_G11,sintetis
+"lmpu membaca mati dan mengganggu belajar, mohon dibantu.",Lampu,sedang,V2_C4_sedang_G05,sintetis
+"tolong dicek, motif kayu meja mulai hilang.",Meja Belajar,rendah,V2_C1_rendah_G11,sintetis
+"mau lapor, ada noda kecil pada kaca jendela.",Pintu / Jendela,rendah,V2_C2_rendah_G07,sintetis
+mohon bantuannya karena pintu lemari menjepit jari hingga terluka.,Lemari,tinggi,V2_C3_tinggi_G12,sintetis
+"pak/bu, warna meja belajar tidak merata.",Meja Belajar,rendah,V2_C1_rendah_G04,sintetis
+saya ingin melaporkan bahwa karpet kamar sedikit bernoda.,Lainnya,rendah,V2_C6_rendah_G10,sintetis
+"pak/bu, pintu lemari menjepit jari hingga terluka.",Lemari,tinggi,V2_C3_tinggi_G12,sintetis
+"tempat tidur ambruk pas digunakan, mohon dibantu.",Tempat Tidur,tinggi,V2_C0_tinggi_G03,sintetis
+"mau lapor, lemari terdapat noda kecil.",Lemari,rendah,V2_C3_rendah_G02,sintetis
+"mau lapor, pintu kamar tidak bisa dibuka dari dalam.",Pintu / Jendela,tinggi,V2_C2_tinggi_G00,sintetis
+"pak/bu, alas ranjang melengkung dan mengganggu tidur.",Tempat Tidur,sedang,V2_C0_sedang_G09,sintetis
+"permisi kak, alas ranjang melengkung dan mengganggu tidur.",Tempat Tidur,sedang,V2_C0_sedang_G09,sintetis
+"tolong dicek, selang shower bocor sedikit.",Kamar Mandi,sedang,V2_C5_sedang_G07,sintetis
+lampu hias tidak sesuai warna yang diinginkan,Lampu,rendah,V2_C4_rendah_G11,sintetis
+saya ingin melaporkan bahwa pelapis kursi berubah warna.,Lainnya,rendah,V2_C6_rendah_G11,sintetis
+"mau lapor, sekat laci meja rusak.",Meja Belajar,sedang,V2_C1_sedang_G12,sintetis
+"mau lapor, lapisan luar lemari menguning.",Lemari,rendah,V2_C3_rendah_G14,sintetis
+"tolong dicek, ukuran kasur tidak pas dengan dipan.",Tempat Tidur,sedang,V2_C0_sedang_G11,sintetis
+"permisi kak, kipas plafon terlepas dan hampir jatuh.",Lainnya,tinggi,V2_C6_tinggi_G05,sintetis
+mohon bantuannya karena kusen jendela berdebu.,Pintu / Jendela,rendah,V2_C2_rendah_G13,sintetis
+"permisi kak, lapisan meja agak mengelupas tanpa bagian tajam.",Meja Belajar,rendah,V2_C1_rendah_G03,sintetis
+"kipas plafon terlepas dan hampir jatuh, mohon dibantu.",Lainnya,tinggi,V2_C6_tinggi_G05,sintetis
+"permisi kak, gagang keran kusam tetapi berfungsi.",Kamar Mandi,rendah,V2_C5_rendah_G10,sintetis
+"kaca lemari pecah dan berserakan, mohon dibantu.",Lemari,tinggi,V2_C3_tinggi_G01,sintetis
+mohon bantuannya karena lapisan meja sedikit mengelupas tanpa bagian tajam.,Meja Belajar,rendah,V2_C1_rendah_G03,sintetis
+"min, panel listrik keluar asap.",Lainnya,tinggi,V2_C6_tinggi_G12,sintetis
+"min, pintu lemari besar hampir jatuh.",Lemari,tinggi,V2_C3_tinggi_G02,sintetis
+saya ingin melaporkan bahwa lampu mati sendiri setelah beberapa menit tanpa panas atau asap.,Lampu,sedang,V2_C4_sedang_G07,sintetis
+jendela tidak bisa dikunci dan dapat dibuka dari luar,Pintu / Jendela,tinggi,V2_C2_tinggi_G10,sintetis
+"min, ada bekas stiker pada dinding kamar.",Lainnya,rendah,V2_C6_rendah_G14,sintetis
+selang shower bocor sedikit,Kamar Mandi,sedang,V2_C5_sedang_G07,sintetis
+"pak/bu, rak berat di atas meja hampir jatuh.",Meja Belajar,tinggi,V2_C1_tinggi_G05,sintetis
+"permisi kak, rak lemari berdebu.",Lemari,rendah,V2_C3_rendah_G07,sintetis
+"permisi kak, tempat tidur ambruk saat digunakan.",Tempat Tidur,tinggi,V2_C0_tinggi_G03,sintetis
+"tolong dicek, pintu bilik mandi macet dan penghuni terjebak.",Kamar Mandi,tinggi,V2_C5_tinggi_G12,sintetis
+"mau lapor, tempat tidur ambruk saat digunakan.",Tempat Tidur,tinggi,V2_C0_tinggi_G03,sintetis
+"pak/bu, meja tidak rata sehingga laptop sulit diletakkan.",Meja Belajar,sedang,V2_C1_sedang_G09,sintetis
+lampu membaca mati dan mengganggu belajar,Lampu,sedang,V2_C4_sedang_G05,sintetis
+"pak/bu, lampu membaca mati dan mengganggu belajar.",Lampu,sedang,V2_C4_sedang_G05,sintetis
+"tolong dicek, jahitan kasur terbuka dan busa keluar.",Tempat Tidur,sedang,V2_C0_sedang_G14,sintetis
+"tolong dicek, jendela tidak bisa ditutup rapat tetapi penguncian aman.",Pintu / Jendela,sedang,V2_C2_sedang_G11,sintetis
+saya ingin melaporkan bahwa ada noda kecil pada kaca jendela.,Pintu / Jendela,rendah,V2_C2_rendah_G07,sintetis
+"minta tolong ya, lemari terdapat noda kecil.",Lemari,rendah,V2_C3_rendah_G02,sintetis
+"mau lapor, lapisan meja sedikit mengelupas tanpa bagian tajam.",Meja Belajar,rendah,V2_C1_rendah_G03,sintetis
+saya ingin melaporkan bahwa lampu sedikit terlalu terang namun masih nyaman.,Lampu,rendah,V2_C4_rendah_G13,sintetis
+mohon bantuannya karena lampu hias tidak sesuai warna yang diinginkan.,Lampu,rendah,V2_C4_rendah_G11,sintetis
+"permisi kak, rak sepatu bengkok dan susah dipakai.",Lainnya,sedang,V2_C6_sedang_G06,sintetis
+"minta tolong ya, kaca lemari pecah dan berserakan.",Lemari,tinggi,V2_C3_tinggi_G01,sintetis
+"permisi kak, kabel lampu terbuka dan dapat tersentuh.",Lampu,tinggi,V2_C4_tinggi_G07,sintetis
+"mau lapor, karpet kamar sedikit bernoda.",Lainnya,rendah,V2_C6_rendah_G10,sintetis
+"permisi kak, kepala ranjang berat hampir jatuh ke penghuni.",Tempat Tidur,tinggi,V2_C0_tinggi_G12,sintetis
+"mau lapor, rak berat di atas meja hampir jatuh.",Meja Belajar,tinggi,V2_C1_tinggi_G05,sintetis
+"mau lapor, rangka tempat tidur hampir roboh.",Tempat Tidur,tinggi,V2_C0_tinggi_G00,sintetis
+"tolong dicek, kaki meja retak parah dan tidak mampu menahan beban.",Meja Belajar,tinggi,V2_C1_tinggi_G06,sintetis
+pelapis kursi berubah warna,Lainnya,rendah,V2_C6_rendah_G11,sintetis
+mohon bantuannya karena lapisan luar lemari menguning.,Lemari,rendah,V2_C3_rendah_G14,sintetis
+"mau lapor, meja tidak rata sehingga laptop sulit diletakkan.",Meja Belajar,sedang,V2_C1_sedang_G09,sintetis
+"pak/bu, kaca lemari pecah dan berserakan.",Lemari,tinggi,V2_C3_tinggi_G01,sintetis
+"mau lapor, pintu lemari besar hampir jatuh.",Lemari,tinggi,V2_C3_tinggi_G02,sintetis
+"permisi kak, meja belajar hampir roboh menimpa kaki.",Meja Belajar,tinggi,V2_C1_tinggi_G00,sintetis
+"min, papan informasi lepas namun udah diamankan.",Lainnya,sedang,V2_C6_sedang_G12,sintetis
+"mau lapor, panel listrik mengeluarkan asap.",Lainnya,tinggi,V2_C6_tinggi_G12,sintetis
+mohon bantuannya karena motif kayu meja mulai hilang.,Meja Belajar,rendah,V2_C1_rendah_G11,sintetis
+jahitan kasur terbuka dan busa keluar,Tempat Tidur,sedang,V2_C0_sedang_G14,sintetis
+"lmpu hias gak sesuai warna yg diinginkan, mohon dibantu.",Lampu,rendah,V2_C4_rendah_G11,sintetis
+"minta tolong ya, rak berat di atas meja hampir jatuh.",Meja Belajar,tinggi,V2_C1_tinggi_G05,sintetis
+mohon bantuannya karena lubang intip pintu buram sehingga sulit digunakan.,Pintu / Jendela,sedang,V2_C2_sedang_G13,sintetis
+karpet kamar sedikit bernoda,Lainnya,rendah,V2_C6_rendah_G10,sintetis
+"permisi kak, tanda petunjuk kamar mandi mulai pudar.",Kamar Mandi,rendah,V2_C5_rendah_G14,sintetis
+saya ingin melaporkan bahwa wastafel berat terlepas dari dinding.,Kamar Mandi,tinggi,V2_C5_tinggi_G06,sintetis
+"min, pintu lemari menjepit jari hingga terluka.",Lemari,tinggi,V2_C3_tinggi_G12,sintetis
+"permisi kak, lubang intip pintu buram sehingga susah digunakan.",Pintu / Jendela,sedang,V2_C2_sedang_G13,sintetis
+"lapisan dekoratif dipan terkelupas, mohon dibantu.",Tempat Tidur,rendah,V2_C0_rendah_G13,sintetis
+"tolong dicek, pintu lemari besar hampir jatuh.",Lemari,tinggi,V2_C3_tinggi_G02,sintetis
+"pak/bu, stiker nomor pada pintu terkelupas.",Pintu / Jendela,rendah,V2_C2_rendah_G05,sintetis
+"tolong dicek, pintu darurat macet saat hendak digunakan.",Pintu / Jendela,tinggi,V2_C2_tinggi_G11,sintetis
+"permisi kak, kusen jendela berdebu.",Pintu / Jendela,rendah,V2_C2_rendah_G13,sintetis
+"wastafel berat terlepas dari dinding, mohon dibantu.",Kamar Mandi,tinggi,V2_C5_tinggi_G06,sintetis
+"pak/bu, kaki meja retak parah dan tidak mampu menahan beban.",Meja Belajar,tinggi,V2_C1_tinggi_G06,sintetis
+mohon bantuannya karena kaki meja retak parah dan tidak mampu menahan beban.,Meja Belajar,tinggi,V2_C1_tinggi_G06,sintetis
+mohon bantuannya karena warna meja belajar tidak merata.,Meja Belajar,rendah,V2_C1_rendah_G04,sintetis
+"tolong dicek, meja belajar hampir roboh menimpa kaki.",Meja Belajar,tinggi,V2_C1_tinggi_G00,sintetis
+"minta tolong ya, ada noda kecil pada kaca jendela.",Pintu / Jendela,rendah,V2_C2_rendah_G07,sintetis
+mohon bantuannya karena ada bekas stiker pada dipan.,Tempat Tidur,rendah,V2_C0_rendah_G08,sintetis
+"minta tolong ya, alas ranjang melengkung dan mengganggu tidur.",Tempat Tidur,sedang,V2_C0_sedang_G09,sintetis
+mohon bantuannya karena pintu bilik mandi macet dan penghuni terjebak.,Kamar Mandi,tinggi,V2_C5_tinggi_G12,sintetis
+"tolong dicek, pintu kamar tidak bisa dibuka dari dalam.",Pintu / Jendela,tinggi,V2_C2_tinggi_G00,sintetis
+"minta tolong ya, lapisan dekoratif dipan terkelupas.",Tempat Tidur,rendah,V2_C0_rendah_G13,sintetis
+"tolong dicek, lampu mati sendiri setelah beberapa menit tanpa panas atau asap.",Lampu,sedang,V2_C4_sedang_G07,sintetis
+"permisi kak, pelapis kursi berubah warna.",Lainnya,rendah,V2_C6_rendah_G11,sintetis
+"warna meja belajar gak merata, mohon dibantu.",Meja Belajar,rendah,V2_C1_rendah_G04,sintetis
+"permisi kak, pintu kamar susah ditutup namun kunci berfungsi.",Pintu / Jendela,sedang,V2_C2_sedang_G03,sintetis
+kaki meja retak parah dan tidak mampu menahan beban,Meja Belajar,tinggi,V2_C1_tinggi_G06,sintetis
+saya ingin melaporkan bahwa ada bekas stiker pada dipan.,Tempat Tidur,rendah,V2_C0_rendah_G08,sintetis
+"mau lapor, lampu hias tidak sesuai warna yang diinginkan.",Lampu,rendah,V2_C4_rendah_G11,sintetis
+"magnet penutup lemari gak berfungsi, mohon dibantu.",Lemari,sedang,V2_C3_sedang_G11,sintetis
+"minta tolong ya, kipas angin gak berputar.",Lainnya,sedang,V2_C6_sedang_G00,sintetis
+"permisi kak, cat rangka tempat tidur mengelupas.",Tempat Tidur,rendah,V2_C0_rendah_G01,sintetis
+saya ingin melaporkan bahwa kepala ranjang berat hampir jatuh ke penghuni.,Tempat Tidur,tinggi,V2_C0_tinggi_G12,sintetis
+"alas ranjang melengkung dan mengganggu tidur, mohon dibantu.",Tempat Tidur,sedang,V2_C0_sedang_G09,sintetis
+"permisi kak, kaki meja retak parah dan nggak mampu menahan beban.",Meja Belajar,tinggi,V2_C1_tinggi_G06,sintetis
+"permisi kak, pintu lemari besar hampir jatuh.",Lemari,tinggi,V2_C3_tinggi_G02,sintetis
+"mau lapor, kipas plafon terlepas dan hampir jatuh.",Lainnya,tinggi,V2_C6_tinggi_G05,sintetis
+lampu sedikit terlalu terang namun masih nyaman,Lampu,rendah,V2_C4_rendah_G13,sintetis
+saya ingin melaporkan bahwa pintu kamar sulit ditutup namun kunci berfungsi.,Pintu / Jendela,sedang,V2_C2_sedang_G03,sintetis
+"permisi kak, kaca lemari pecah dan berserakan.",Lemari,tinggi,V2_C3_tinggi_G01,sintetis
+"minta tolong ya, gagang lemari terlepas.",Lemari,sedang,V2_C3_sedang_G06,sintetis
+"pak/bu, panel listrik mengeluarkan asap.",Lainnya,tinggi,V2_C6_tinggi_G12,sintetis
+"min, pintu darurat macet saat hendak digunakan.",Pintu / Jendela,tinggi,V2_C2_tinggi_G11,sintetis
+"tolong dicek, ada bekas stiker pada dipan.",Tempat Tidur,rendah,V2_C0_rendah_G08,sintetis
+kabel lampu terbuka dan dapat tersentuh,Lampu,tinggi,V2_C4_tinggi_G07,sintetis
+"minta tolong ya, jahitan kasur terbuka dan busa keluar.",Tempat Tidur,sedang,V2_C0_sedang_G14,sintetis
+ada bekas stiker pada dipan,Tempat Tidur,rendah,V2_C0_rendah_G08,sintetis
+"min, lampu kamar mandi mati tetapi penerangan cadangan tersedia.",Lampu,sedang,V2_C4_sedang_G11,sintetis
+"minta tolong ya, sekat lemari lepas dan barang sulit ditata.",Lemari,sedang,V2_C3_sedang_G12,sintetis
+"minta tolong ya, kabel listrik terbuka dan menyetrum penghuni.",Lainnya,tinggi,V2_C6_tinggi_G04,sintetis
+saya ingin melaporkan bahwa kabel lampu terbuka dan dapat tersentuh.,Lampu,tinggi,V2_C4_tinggi_G07,sintetis
+"min, air masuk ke fitting lampu yang masih bertegangan.",Lampu,tinggi,V2_C4_tinggi_G11,sintetis
+"min, instalasi lampu mengalami korsleting.",Lampu,tinggi,V2_C4_tinggi_G04,sintetis
+"mau lapor, pintu lemari menjepit jari hingga terluka.",Lemari,tinggi,V2_C3_tinggi_G12,sintetis
+pintu lemari besar hampir jatuh,Lemari,tinggi,V2_C3_tinggi_G02,sintetis
+"min, ventilasi kamar mandi nggak berfungsi dan ruangan lembap.",Kamar Mandi,sedang,V2_C5_sedang_G12,sintetis
+"pak/bu, karpet kamar sedikit bernoda.",Lainnya,rendah,V2_C6_rendah_G10,sintetis
+"tolong dicek, pintu kamar sulit ditutup namun kunci berfungsi.",Pintu / Jendela,sedang,V2_C2_sedang_G03,sintetis
+"pak/bu, jendela tidak bisa dikunci dan dapat dibuka dari luar.",Pintu / Jendela,tinggi,V2_C2_tinggi_G10,sintetis
+"tolong dicek, lapisan luar lemari menguning.",Lemari,rendah,V2_C3_rendah_G14,sintetis
+"minta tolong ya, pintu lemari besar hampir jatuh.",Lemari,tinggi,V2_C3_tinggi_G02,sintetis
+lapisan luar lemari menguning,Lemari,rendah,V2_C3_rendah_G14,sintetis
+"permisi kak, gagang lemari terlepas.",Lemari,sedang,V2_C3_sedang_G06,sintetis
+"mau lapor, kipas angin tidak berputar.",Lainnya,sedang,V2_C6_sedang_G00,sintetis
+"tolong dicek, kabel lampu terbuka dan dapat tersentuh.",Lampu,tinggi,V2_C4_tinggi_G07,sintetis
+"permisi kak, pintu bilik mandi macet dan penghuni terjebak.",Kamar Mandi,tinggi,V2_C5_tinggi_G12,sintetis
+"minta tolong ya, panel listrik mengeluarkan asap.",Lainnya,tinggi,V2_C6_tinggi_G12,sintetis
+pintu kamar sulit ditutup namun kunci berfungsi,Pintu / Jendela,sedang,V2_C2_sedang_G03,sintetis
+"pak/bu, kusen jendela berdebu.",Pintu / Jendela,rendah,V2_C2_rendah_G13,sintetis
+ukuran kasur tidak pas dengan dipan,Tempat Tidur,sedang,V2_C0_sedang_G11,sintetis
+mohon bantuannya karena sekat lemari lepas dan barang sulit ditata.,Lemari,sedang,V2_C3_sedang_G12,sintetis
+"permisi kak, motif kayu meja mulai hilang.",Meja Belajar,rendah,V2_C1_rendah_G11,sintetis
+"permisi kak, selang shower bocor agak.",Kamar Mandi,sedang,V2_C5_sedang_G07,sintetis
+"tolong dicek, rak sepatu bengkok dan sulit dipakai.",Lainnya,sedang,V2_C6_sedang_G06,sintetis
+gagang keran kusam tetapi berfungsi,Kamar Mandi,rendah,V2_C5_rendah_G10,sintetis
+"pak/bu, kepala ranjang berat hampir jatuh ke penghuni.",Tempat Tidur,tinggi,V2_C0_tinggi_G12,sintetis
+"min, meja nggak rata sehingga laptop susah diletakkan.",Meja Belajar,sedang,V2_C1_sedang_G09,sintetis
+saya ingin melaporkan bahwa lemari terdapat noda kecil.,Lemari,rendah,V2_C3_rendah_G02,sintetis
+"min, lampu membaca mati dan mengganggu belajar.",Lampu,sedang,V2_C4_sedang_G05,sintetis
+"pak/bu, ada noda kecil pada kaca jendela.",Pintu / Jendela,rendah,V2_C2_rendah_G07,sintetis
+"min, kabel listrik terbuka dan menyetrum penghuni.",Lainnya,tinggi,V2_C6_tinggi_G04,sintetis
+"min, sekat lemari lepas dan barang susah ditata.",Lemari,sedang,V2_C3_sedang_G12,sintetis
+air masuk ke fitting lampu yang masih bertegangan,Lampu,tinggi,V2_C4_tinggi_G11,sintetis
+"pintu bilik mandi macet dan penghuni terjebak, mohon dibantu.",Kamar Mandi,tinggi,V2_C5_tinggi_G12,sintetis
+saya ingin melaporkan bahwa jendela tidak bisa dikunci dan dapat dibuka dari luar.,Pintu / Jendela,tinggi,V2_C2_tinggi_G10,sintetis
+saya ingin melaporkan bahwa rak berat di atas meja hampir jatuh.,Meja Belajar,tinggi,V2_C1_tinggi_G05,sintetis
+"minta tolong ya, motif kayu meja mulai hilang.",Meja Belajar,rendah,V2_C1_rendah_G11,sintetis
+"mau lapor, pintu kamar sulit ditutup namun kunci berfungsi.",Pintu / Jendela,sedang,V2_C2_sedang_G03,sintetis
+"minta tolong ya, rangka tempat tidur hampir roboh.",Tempat Tidur,tinggi,V2_C0_tinggi_G00,sintetis
+mohon bantuannya karena gagang lemari terlepas.,Lemari,sedang,V2_C3_sedang_G06,sintetis
+"minta tolong ya, air masuk ke fitting lmpu yg masih bertegangan.",Lampu,tinggi,V2_C4_tinggi_G11,sintetis
+"tolong dicek, ada noda kecil pada kaca jendela.",Pintu / Jendela,rendah,V2_C2_rendah_G07,sintetis
+"pak/bu, pintu bilik mandi macet dan penghuni terjebak.",Kamar Mandi,tinggi,V2_C5_tinggi_G12,sintetis
+saya ingin melaporkan bahwa kabel listrik terbuka dan menyetrum penghuni.,Lainnya,tinggi,V2_C6_tinggi_G04,sintetis
+"mau lapor, kabel listrik terbuka dan menyetrum penghuni.",Lainnya,tinggi,V2_C6_tinggi_G04,sintetis
+"mau lapor, selang shower bocor sedikit.",Kamar Mandi,sedang,V2_C5_sedang_G07,sintetis
+"pak/bu, gagang lemari terlepas.",Lemari,sedang,V2_C3_sedang_G06,sintetis
+"permisi kak, ada bekas stiker pada dipan.",Tempat Tidur,rendah,V2_C0_rendah_G08,sintetis
+"mau lapor, bingkai cermin kamar mandi kusam.",Kamar Mandi,rendah,V2_C5_rendah_G08,sintetis
+"kabel listrik terbuka dan menyetrum penghuni, mohon dibantu.",Lainnya,tinggi,V2_C6_tinggi_G04,sintetis
+"min, jendela nggak bisa dikunci dan dapat dibuka dari luar.",Pintu / Jendela,tinggi,V2_C2_tinggi_G10,sintetis
+saya ingin melaporkan bahwa warna meja belajar tidak merata.,Meja Belajar,rendah,V2_C1_rendah_G04,sintetis
+"min, wastafel berat terlepas dari dinding.",Kamar Mandi,tinggi,V2_C5_tinggi_G06,sintetis
+"mau lapor, bingkai lampu berubah warna.",Lampu,rendah,V2_C4_rendah_G05,sintetis
+"pak/bu, lampu kamar mandi mati tetapi penerangan cadangan tersedia.",Lampu,sedang,V2_C4_sedang_G11,sintetis
+"pak/bu, rel laci meja bengkok.",Meja Belajar,sedang,V2_C1_sedang_G05,sintetis
+"tolong dicek, kipas plafon terlepas dan hampir jatuh.",Lainnya,tinggi,V2_C6_tinggi_G05,sintetis
+"minta tolong ya, lmpu sedikit terlalu terang namun masih nyaman.",Lampu,rendah,V2_C4_rendah_G13,sintetis
+"min, gagang lemari terlepas.",Lemari,sedang,V2_C3_sedang_G06,sintetis
+rel laci meja bengkok,Meja Belajar,sedang,V2_C1_sedang_G05,sintetis
+"pintu darurat macet pas hendak digunakan, mohon dibantu.",Pintu / Jendela,tinggi,V2_C2_tinggi_G11,sintetis
+"min, tempat tidur ambruk saat digunakan.",Tempat Tidur,tinggi,V2_C0_tinggi_G03,sintetis
+"mau lapor, tanda petunjuk kamar mandi mulai pudar.",Kamar Mandi,rendah,V2_C5_rendah_G14,sintetis
+"permisi kak, rak berat di atas meja hampir jatuh.",Meja Belajar,tinggi,V2_C1_tinggi_G05,sintetis
+mohon bantuannya karena alas ranjang melengkung dan mengganggu tidur.,Tempat Tidur,sedang,V2_C0_sedang_G09,sintetis
+mohon bantuannya karena rangka tempat tidur hampir roboh.,Tempat Tidur,tinggi,V2_C0_tinggi_G00,sintetis
+mohon bantuannya karena rak sepatu bengkok dan sulit dipakai.,Lainnya,sedang,V2_C6_sedang_G06,sintetis
+"mau lapor, jendela tidak bisa ditutup rapat tetapi penguncian aman.",Pintu / Jendela,sedang,V2_C2_sedang_G11,sintetis
+"permisi kak, lapisan luar lemari menguning.",Lemari,rendah,V2_C3_rendah_G14,sintetis
+"rak berat di atas meja hampir jatuh, mohon dibantu.",Meja Belajar,tinggi,V2_C1_tinggi_G05,sintetis
+"permisi kak, ventilasi kamar mandi nggak berfungsi dan ruangan lembap.",Kamar Mandi,sedang,V2_C5_sedang_G12,sintetis
+saya ingin melaporkan bahwa instalasi lampu mengalami korsleting.,Lampu,tinggi,V2_C4_tinggi_G04,sintetis
+"permisi kak, pemanas air kamar mandi menyetrum pengguna.",Kamar Mandi,tinggi,V2_C5_tinggi_G10,sintetis
+mohon bantuannya karena meja belajar hampir roboh menimpa kaki.,Meja Belajar,tinggi,V2_C1_tinggi_G00,sintetis
+"permisi kak, bingkai lampu berubah warna.",Lampu,rendah,V2_C4_rendah_G05,sintetis
+"pak/bu, ada bekas stiker pada dipan.",Tempat Tidur,rendah,V2_C0_rendah_G08,sintetis
+lapisan meja sedikit mengelupas tanpa bagian tajam,Meja Belajar,rendah,V2_C1_rendah_G03,sintetis
+"pak/bu, lemari terdapat noda kecil.",Lemari,rendah,V2_C3_rendah_G02,sintetis
+saya ingin melaporkan bahwa lampu hias tidak sesuai warna yang diinginkan.,Lampu,rendah,V2_C4_rendah_G11,sintetis
+"pak/bu, pintu darurat macet saat hendak digunakan.",Pintu / Jendela,tinggi,V2_C2_tinggi_G11,sintetis
+"minta tolong ya, kabel lmpu terbuka dan dapat tersentuh.",Lampu,tinggi,V2_C4_tinggi_G07,sintetis
+"minta tolong ya, instalasi lmpu mengalami korsleting.",Lampu,tinggi,V2_C4_tinggi_G04,sintetis
+tanda petunjuk kamar mandi mulai pudar,Kamar Mandi,rendah,V2_C5_rendah_G14,sintetis
+"minta tolong ya, ada bekas stiker pada dinding kmr.",Lainnya,rendah,V2_C6_rendah_G14,sintetis
+"lmpu mati sendiri setelah beberapa menit tanpa panas atau asap, mohon dibantu.",Lampu,sedang,V2_C4_sedang_G07,sintetis
+"min, pintu bilik mandi macet dan penghuni terjebak.",Kamar Mandi,tinggi,V2_C5_tinggi_G12,sintetis
+"pak/bu, pintu kamar sulit ditutup namun kunci berfungsi.",Pintu / Jendela,sedang,V2_C2_sedang_G03,sintetis
+"permisi kak, stiker nomor pada pintu terkelupas.",Pintu / Jendela,rendah,V2_C2_rendah_G05,sintetis
+"tolong dicek, jendela tidak bisa dikunci dan dapat dibuka dari luar.",Pintu / Jendela,tinggi,V2_C2_tinggi_G10,sintetis
+"pak/bu, magnet penutup lemari tidak berfungsi.",Lemari,sedang,V2_C3_sedang_G11,sintetis
+saya ingin melaporkan bahwa kaki meja retak parah dan tidak mampu menahan beban.,Meja Belajar,tinggi,V2_C1_tinggi_G06,sintetis
+"min, stiker nomor pada pintu terkelupas.",Pintu / Jendela,rendah,V2_C2_rendah_G05,sintetis
+"permisi kak, sekat lemari lepas dan barang susah ditata.",Lemari,sedang,V2_C3_sedang_G12,sintetis
+"minta tolong ya, lmpu mati sendiri setelah beberapa menit tanpa panas atau asap.",Lampu,sedang,V2_C4_sedang_G07,sintetis
+pemanas air kamar mandi menyetrum pengguna,Kamar Mandi,tinggi,V2_C5_tinggi_G10,sintetis
+mohon bantuannya karena kepala ranjang berat hampir jatuh ke penghuni.,Tempat Tidur,tinggi,V2_C0_tinggi_G12,sintetis
+"mau lapor, gagang keran kusam tetapi berfungsi.",Kamar Mandi,rendah,V2_C5_rendah_G10,sintetis
+"pak/bu, bingkai cermin kamar mandi kusam.",Kamar Mandi,rendah,V2_C5_rendah_G08,sintetis
+"minta tolong ya, kepala ranjang berat hampir jatuh ke penghuni.",Tempat Tidur,tinggi,V2_C0_tinggi_G12,sintetis
+stiker nomor pada pintu terkelupas,Pintu / Jendela,rendah,V2_C2_rendah_G05,sintetis
+"mau lapor, wastafel berat terlepas dari dinding.",Kamar Mandi,tinggi,V2_C5_tinggi_G06,sintetis
+"min, rak berat di atas meja hampir jatuh.",Meja Belajar,tinggi,V2_C1_tinggi_G05,sintetis
+"pelapis kursi berubah warna, mohon dibantu.",Lainnya,rendah,V2_C6_rendah_G11,sintetis
+"min, lampu agak terlalu terang namun masih nyaman.",Lampu,rendah,V2_C4_rendah_G13,sintetis
+"mau lapor, lampu mati sendiri setelah beberapa menit tanpa panas atau asap.",Lampu,sedang,V2_C4_sedang_G07,sintetis
+"minta tolong ya, rak lemari berdebu.",Lemari,rendah,V2_C3_rendah_G07,sintetis
+"permisi kak, ada bekas stiker pada dinding kamar.",Lainnya,rendah,V2_C6_rendah_G14,sintetis
+mohon bantuannya karena magnet penutup lemari tidak berfungsi.,Lemari,sedang,V2_C3_sedang_G11,sintetis
+saya ingin melaporkan bahwa lampu membaca mati dan mengganggu belajar.,Lampu,sedang,V2_C4_sedang_G05,sintetis
+"mau lapor, ventilasi kamar mandi tidak berfungsi dan ruangan lembap.",Kamar Mandi,sedang,V2_C5_sedang_G12,sintetis
+mohon bantuannya karena rel laci meja bengkok.,Meja Belajar,sedang,V2_C1_sedang_G05,sintetis
+"pak/bu, motif kayu meja mulai hilang.",Meja Belajar,rendah,V2_C1_rendah_G11,sintetis
+"permisi kak, jendela nggak bisa ditutup rapat tetapi penguncian aman.",Pintu / Jendela,sedang,V2_C2_sedang_G11,sintetis
+"permisi kak, air masuk ke fitting lampu yang masih bertegangan.",Lampu,tinggi,V2_C4_tinggi_G11,sintetis
+"tolong dicek, sekat laci meja rusak.",Meja Belajar,sedang,V2_C1_sedang_G12,sintetis
+"minta tolong ya, tanda petunjuk kmr mandi mulai pudar.",Kamar Mandi,rendah,V2_C5_rendah_G14,sintetis
+"min, sekat laci meja rusak.",Meja Belajar,sedang,V2_C1_sedang_G12,sintetis
+"min, jahitan kasur terbuka dan busa keluar.",Tempat Tidur,sedang,V2_C0_sedang_G14,sintetis
+ada bekas stiker pada dinding kamar,Lainnya,rendah,V2_C6_rendah_G14,sintetis
+mohon bantuannya karena pelapis kursi berubah warna.,Lainnya,rendah,V2_C6_rendah_G11,sintetis
+"minta tolong ya, bingkai cermin kmr mandi kusam.",Kamar Mandi,rendah,V2_C5_rendah_G08,sintetis
+rangka tempat tidur hampir roboh,Tempat Tidur,tinggi,V2_C0_tinggi_G00,sintetis
+"tolong dicek, lubang intip pintu buram sehingga sulit digunakan.",Pintu / Jendela,sedang,V2_C2_sedang_G13,sintetis
+mohon bantuannya karena selang shower bocor sedikit.,Kamar Mandi,sedang,V2_C5_sedang_G07,sintetis
+"permisi kak, magnet penutup lemari nggak berfungsi.",Lemari,sedang,V2_C3_sedang_G11,sintetis
+"kusen jendela berdebu, mohon dibantu.",Pintu / Jendela,rendah,V2_C2_rendah_G13,sintetis
+lapisan dekoratif dipan terkelupas,Tempat Tidur,rendah,V2_C0_rendah_G13,sintetis
+"minta tolong ya, tempat tidur ambruk pas digunakan.",Tempat Tidur,tinggi,V2_C0_tinggi_G03,sintetis
+"tolong dicek, ada bekas stiker pada dinding kamar.",Lainnya,rendah,V2_C6_rendah_G14,sintetis
+"min, magnet penutup lemari nggak berfungsi.",Lemari,sedang,V2_C3_sedang_G11,sintetis
+"min, bingkai cermin kamar mandi kusam.",Kamar Mandi,rendah,V2_C5_rendah_G08,sintetis
+"min, kipas angin nggak berputar.",Lainnya,sedang,V2_C6_sedang_G00,sintetis
+"tolong dicek, bingkai lampu berubah warna.",Lampu,rendah,V2_C4_rendah_G05,sintetis
+saya ingin melaporkan bahwa rak sabun terlepas tanpa bagian tajam.,Kamar Mandi,sedang,V2_C5_sedang_G08,sintetis
+"pak/bu, lapisan dekoratif dipan terkelupas.",Tempat Tidur,rendah,V2_C0_rendah_G13,sintetis
+"permisi kak, jendela nggak bisa dikunci dan dapat dibuka dari luar.",Pintu / Jendela,tinggi,V2_C2_tinggi_G10,sintetis
+"tolong dicek, papan informasi lepas namun sudah diamankan.",Lainnya,sedang,V2_C6_sedang_G12,sintetis
+"pak/bu, kabel listrik terbuka dan menyetrum penghuni.",Lainnya,tinggi,V2_C6_tinggi_G04,sintetis
+"rangka tempat tidur hampir roboh, mohon dibantu.",Tempat Tidur,tinggi,V2_C0_tinggi_G00,sintetis
+"tolong dicek, tempat tidur ambruk saat digunakan.",Tempat Tidur,tinggi,V2_C0_tinggi_G03,sintetis
+mohon bantuannya karena lampu membaca mati dan mengganggu belajar.,Lampu,sedang,V2_C4_sedang_G05,sintetis
+saya ingin melaporkan bahwa gagang keran kusam tetapi berfungsi.,Kamar Mandi,rendah,V2_C5_rendah_G10,sintetis
+"permisi kak, instalasi lampu mengalami korsleting.",Lampu,tinggi,V2_C4_tinggi_G04,sintetis
+"mau lapor, stiker nomor pada pintu terkelupas.",Pintu / Jendela,rendah,V2_C2_rendah_G05,sintetis
+mohon bantuannya karena bingkai lampu berubah warna.,Lampu,rendah,V2_C4_rendah_G05,sintetis
+"mau lapor, gagang lemari terlepas.",Lemari,sedang,V2_C3_sedang_G06,sintetis
+"karpet kmr sedikit bernoda, mohon dibantu.",Lainnya,rendah,V2_C6_rendah_G10,sintetis
+"pak/bu, meja belajar hampir roboh menimpa kaki.",Meja Belajar,tinggi,V2_C1_tinggi_G00,sintetis
+"bingkai lmpu berubah warna, mohon dibantu.",Lampu,rendah,V2_C4_rendah_G05,sintetis
+"pak/bu, sekat laci meja rusak.",Meja Belajar,sedang,V2_C1_sedang_G12,sintetis
+"mau lapor, kusen jendela berdebu.",Pintu / Jendela,rendah,V2_C2_rendah_G13,sintetis
+"minta tolong ya, pintu bilik mandi macet dan penghuni terjebak.",Kamar Mandi,tinggi,V2_C5_tinggi_G12,sintetis
+"minta tolong ya, rel laci meja bengkok.",Meja Belajar,sedang,V2_C1_sedang_G05,sintetis
+"sekat lemari lepas dan barang sulit ditata, mohon dibantu.",Lemari,sedang,V2_C3_sedang_G12,sintetis
+saya ingin melaporkan bahwa pintu kamar tidak bisa dibuka dari dalam.,Pintu / Jendela,tinggi,V2_C2_tinggi_G00,sintetis
+"permisi kak, lampu hias nggak sesuai warna yang diinginkan.",Lampu,rendah,V2_C4_rendah_G11,sintetis
+"pak/bu, lubang intip pintu buram sehingga sulit digunakan.",Pintu / Jendela,sedang,V2_C2_sedang_G13,sintetis
+"permisi kak, rel laci meja bengkok.",Meja Belajar,sedang,V2_C1_sedang_G05,sintetis
+"minta tolong ya, ada bekas stiker pada dipan.",Tempat Tidur,rendah,V2_C0_rendah_G08,sintetis
+"pak/bu, jendela tidak bisa ditutup rapat tetapi penguncian aman.",Pintu / Jendela,sedang,V2_C2_sedang_G11,sintetis
+meja belajar hampir roboh menimpa kaki,Meja Belajar,tinggi,V2_C1_tinggi_G00,sintetis
+"pak/bu, pemanas air kamar mandi menyetrum pengguna.",Kamar Mandi,tinggi,V2_C5_tinggi_G10,sintetis
+"min, pintu kamar susah ditutup namun kunci berfungsi.",Pintu / Jendela,sedang,V2_C2_sedang_G03,sintetis
+mohon bantuannya karena rak sabun terlepas tanpa bagian tajam.,Kamar Mandi,sedang,V2_C5_sedang_G08,sintetis
+"pintu lemari menjepit jari hingga terluka, mohon dibantu.",Lemari,tinggi,V2_C3_tinggi_G12,sintetis
+"mau lapor, air masuk ke fitting lampu yang masih bertegangan.",Lampu,tinggi,V2_C4_tinggi_G11,sintetis
+"mau lapor, ada bekas stiker pada dipan.",Tempat Tidur,rendah,V2_C0_rendah_G08,sintetis
+"min, ada noda kecil pada kaca jendela.",Pintu / Jendela,rendah,V2_C2_rendah_G07,sintetis
+"minta tolong ya, pintu kmr sulit ditutup namun kunci berfungsi.",Pintu / Jendela,sedang,V2_C2_sedang_G03,sintetis
+mohon bantuannya karena kipas plafon terlepas dan hampir jatuh.,Lainnya,tinggi,V2_C6_tinggi_G05,sintetis
+sekat lemari lepas dan barang sulit ditata,Lemari,sedang,V2_C3_sedang_G12,sintetis
+"pak/bu, tanda petunjuk kamar mandi mulai pudar.",Kamar Mandi,rendah,V2_C5_rendah_G14,sintetis
+"meja gak rata sehingga laptop sulit diletakkan, mohon dibantu.",Meja Belajar,sedang,V2_C1_sedang_G09,sintetis
+"lemari terdapat noda kecil, mohon dibantu.",Lemari,rendah,V2_C3_rendah_G02,sintetis
+"tolong dicek, air masuk ke fitting lampu yang masih bertegangan.",Lampu,tinggi,V2_C4_tinggi_G11,sintetis
+saya ingin melaporkan bahwa selang shower bocor sedikit.,Kamar Mandi,sedang,V2_C5_sedang_G07,sintetis
+"air masuk ke fitting lmpu yg masih bertegangan, mohon dibantu.",Lampu,tinggi,V2_C4_tinggi_G11,sintetis
+lampu mati sendiri setelah beberapa menit tanpa panas atau asap,Lampu,sedang,V2_C4_sedang_G07,sintetis
+mohon bantuannya karena gagang keran kusam tetapi berfungsi.,Kamar Mandi,rendah,V2_C5_rendah_G10,sintetis
+"permisi kak, lampu kamar mandi mati tetapi penerangan cadangan tersedia.",Lampu,sedang,V2_C4_sedang_G11,sintetis
+"minta tolong ya, gagang keran kusam tetapi berfungsi.",Kamar Mandi,rendah,V2_C5_rendah_G10,sintetis
+"mau lapor, meja belajar hampir roboh menimpa kaki.",Meja Belajar,tinggi,V2_C1_tinggi_G00,sintetis
+"pak/bu, instalasi lampu mengalami korsleting.",Lampu,tinggi,V2_C4_tinggi_G04,sintetis
+"permisi kak, rak sabun terlepas tanpa bagian tajam.",Kamar Mandi,sedang,V2_C5_sedang_G08,sintetis
+pintu lemari menjepit jari hingga terluka,Lemari,tinggi,V2_C3_tinggi_G12,sintetis
+"permisi kak, bingkai cermin kamar mandi kusam.",Kamar Mandi,rendah,V2_C5_rendah_G08,sintetis
+mohon bantuannya karena instalasi lampu mengalami korsleting.,Lampu,tinggi,V2_C4_tinggi_G04,sintetis
+saya ingin melaporkan bahwa cat rangka tempat tidur mengelupas.,Tempat Tidur,rendah,V2_C0_rendah_G01,sintetis
+"pak/bu, pelapis kursi berubah warna.",Lainnya,rendah,V2_C6_rendah_G11,sintetis
+mohon bantuannya karena cat rangka tempat tidur mengelupas.,Tempat Tidur,rendah,V2_C0_rendah_G01,sintetis
+"gagang keran kusam tetapi berfungsi, mohon dibantu.",Kamar Mandi,rendah,V2_C5_rendah_G10,sintetis
+mohon bantuannya karena kabel listrik terbuka dan menyetrum penghuni.,Lainnya,tinggi,V2_C6_tinggi_G04,sintetis
+"tolong dicek, sekat lemari lepas dan barang sulit ditata.",Lemari,sedang,V2_C3_sedang_G12,sintetis
+ada noda kecil pada kaca jendela,Pintu / Jendela,rendah,V2_C2_rendah_G07,sintetis
+"mau lapor, pintu darurat macet saat hendak digunakan.",Pintu / Jendela,tinggi,V2_C2_tinggi_G11,sintetis
+"ada bekas stiker pada dipan, mohon dibantu.",Tempat Tidur,rendah,V2_C0_rendah_G08,sintetis
+saya ingin melaporkan bahwa pintu darurat macet saat hendak digunakan.,Pintu / Jendela,tinggi,V2_C2_tinggi_G11,sintetis
+"permisi kak, warna meja belajar nggak merata.",Meja Belajar,rendah,V2_C1_rendah_G04,sintetis
+"pak/bu, lapisan luar lemari menguning.",Lemari,rendah,V2_C3_rendah_G14,sintetis
+meja tidak rata sehingga laptop sulit diletakkan,Meja Belajar,sedang,V2_C1_sedang_G09,sintetis
+"permisi kak, lampu membaca mati dan mengganggu belajar.",Lampu,sedang,V2_C4_sedang_G05,sintetis
+saya ingin melaporkan bahwa air masuk ke fitting lampu yang masih bertegangan.,Lampu,tinggi,V2_C4_tinggi_G11,sintetis
+"tolong dicek, lampu sedikit terlalu terang namun masih nyaman.",Lampu,rendah,V2_C4_rendah_G13,sintetis
+"tolong dicek, panel listrik mengeluarkan asap.",Lainnya,tinggi,V2_C6_tinggi_G12,sintetis
+"kaki meja retak parah dan gak mampu menahan beban, mohon dibantu.",Meja Belajar,tinggi,V2_C1_tinggi_G06,sintetis
+"permisi kak, wastafel berat terlepas dari dinding.",Kamar Mandi,tinggi,V2_C5_tinggi_G06,sintetis
+mohon bantuannya karena air masuk ke fitting lampu yang masih bertegangan.,Lampu,tinggi,V2_C4_tinggi_G11,sintetis
+"mau lapor, warna meja belajar tidak merata.",Meja Belajar,rendah,V2_C1_rendah_G04,sintetis
+"mau lapor, magnet penutup lemari tidak berfungsi.",Lemari,sedang,V2_C3_sedang_G11,sintetis
+"pintu kmr gak bsa dibuka dari dalam, mohon dibantu.",Pintu / Jendela,tinggi,V2_C2_tinggi_G00,sintetis
+pintu kamar tidak bisa dibuka dari dalam,Pintu / Jendela,tinggi,V2_C2_tinggi_G00,sintetis
+"mau lapor, alas ranjang melengkung dan mengganggu tidur.",Tempat Tidur,sedang,V2_C0_sedang_G09,sintetis
+"permisi kak, lampu mati sendiri setelah beberapa menit tanpa panas atau asap.",Lampu,sedang,V2_C4_sedang_G07,sintetis
+"permisi kak, lampu agak terlalu terang namun masih nyaman.",Lampu,rendah,V2_C4_rendah_G13,sintetis
+"mau lapor, instalasi lampu mengalami korsleting.",Lampu,tinggi,V2_C4_tinggi_G04,sintetis
+"tolong dicek, cat rangka tempat tidur mengelupas.",Tempat Tidur,rendah,V2_C0_rendah_G01,sintetis
+saya ingin melaporkan bahwa kaca lemari pecah dan berserakan.,Lemari,tinggi,V2_C3_tinggi_G01,sintetis
+"pak/bu, kipas plafon terlepas dan hampir jatuh.",Lainnya,tinggi,V2_C6_tinggi_G05,sintetis
+"pak/bu, bingkai lampu berubah warna.",Lampu,rendah,V2_C4_rendah_G05,sintetis
+mohon bantuannya karena lampu mati sendiri setelah beberapa menit tanpa panas atau asap.,Lampu,sedang,V2_C4_sedang_G07,sintetis
+"permisi kak, sekat laci meja rusak.",Meja Belajar,sedang,V2_C1_sedang_G12,sintetis
+kipas plafon terlepas dan hampir jatuh,Lainnya,tinggi,V2_C6_tinggi_G05,sintetis
+"tolong dicek, kaca lemari pecah dan berserakan.",Lemari,tinggi,V2_C3_tinggi_G01,sintetis
+"min, kipas plafon terlepas dan hampir jatuh.",Lainnya,tinggi,V2_C6_tinggi_G05,sintetis
+"pak/bu, ventilasi kamar mandi tidak berfungsi dan ruangan lembap.",Kamar Mandi,sedang,V2_C5_sedang_G12,sintetis
+kusen jendela berdebu,Pintu / Jendela,rendah,V2_C2_rendah_G13,sintetis
+pintu darurat macet saat hendak digunakan,Pintu / Jendela,tinggi,V2_C2_tinggi_G11,sintetis
+"kabel lmpu terbuka dan dapat tersentuh, mohon dibantu.",Lampu,tinggi,V2_C4_tinggi_G07,sintetis
+saya ingin melaporkan bahwa lubang intip pintu buram sehingga sulit digunakan.,Pintu / Jendela,sedang,V2_C2_sedang_G13,sintetis
+"tolong dicek, lampu kamar mandi mati tetapi penerangan cadangan tersedia.",Lampu,sedang,V2_C4_sedang_G11,sintetis
+saya ingin melaporkan bahwa rak lemari berdebu.,Lemari,rendah,V2_C3_rendah_G07,sintetis
+mohon bantuannya karena ada noda kecil pada kaca jendela.,Pintu / Jendela,rendah,V2_C2_rendah_G07,sintetis
+"minta tolong ya, papan informasi lepas namun sdh diamankan.",Lainnya,sedang,V2_C6_sedang_G12,sintetis
+"min, rak sabun terlepas tanpa bagian tajam.",Kamar Mandi,sedang,V2_C5_sedang_G08,sintetis
+"permisi kak, meja nggak rata sehingga laptop susah diletakkan.",Meja Belajar,sedang,V2_C1_sedang_G09,sintetis
+mohon bantuannya karena sekat laci meja rusak.,Meja Belajar,sedang,V2_C1_sedang_G12,sintetis
+"tolong dicek, ventilasi kamar mandi tidak berfungsi dan ruangan lembap.",Kamar Mandi,sedang,V2_C5_sedang_G12,sintetis
+mohon bantuannya karena lemari terdapat noda kecil.,Lemari,rendah,V2_C3_rendah_G02,sintetis
+"mau lapor, rak sabun terlepas tanpa bagian tajam.",Kamar Mandi,sedang,V2_C5_sedang_G08,sintetis
+"minta tolong ya, rak sabun terlepas tanpa bagian tajam.",Kamar Mandi,sedang,V2_C5_sedang_G08,sintetis
+alas ranjang melengkung dan mengganggu tidur,Tempat Tidur,sedang,V2_C0_sedang_G09,sintetis
+bingkai cermin kamar mandi kusam,Kamar Mandi,rendah,V2_C5_rendah_G08,sintetis
+"selang shower bocor sedikit, mohon dibantu.",Kamar Mandi,sedang,V2_C5_sedang_G07,sintetis
+"pak/bu, lapisan meja sedikit mengelupas tanpa bagian tajam.",Meja Belajar,rendah,V2_C1_rendah_G03,sintetis
+"tolong dicek, kepala ranjang berat hampir jatuh ke penghuni.",Tempat Tidur,tinggi,V2_C0_tinggi_G12,sintetis
+"pak/bu, ukuran kasur tidak pas dengan dipan.",Tempat Tidur,sedang,V2_C0_sedang_G11,sintetis
+"instalasi lmpu mengalami korsleting, mohon dibantu.",Lampu,tinggi,V2_C4_tinggi_G04,sintetis
+"min, cat rangka tempat tidur mengelupas.",Tempat Tidur,rendah,V2_C0_rendah_G01,sintetis
+mohon bantuannya karena jendela tidak bisa ditutup rapat tetapi penguncian aman.,Pintu / Jendela,sedang,V2_C2_sedang_G11,sintetis
+"mau lapor, rak lemari berdebu.",Lemari,rendah,V2_C3_rendah_G07,sintetis
+"minta tolong ya, sekat laci meja rusak.",Meja Belajar,sedang,V2_C1_sedang_G12,sintetis
+"permisi kak, jahitan kasur terbuka dan busa keluar.",Tempat Tidur,sedang,V2_C0_sedang_G14,sintetis
+saya ingin melaporkan bahwa rak sepatu bengkok dan sulit dipakai.,Lainnya,sedang,V2_C6_sedang_G06,sintetis
+"mau lapor, pintu bilik mandi macet dan penghuni terjebak.",Kamar Mandi,tinggi,V2_C5_tinggi_G12,sintetis
+"min, pelapis kursi berubah warna.",Lainnya,rendah,V2_C6_rendah_G11,sintetis
+"permisi kak, panel listrik keluar asap.",Lainnya,tinggi,V2_C6_tinggi_G12,sintetis
+panel listrik mengeluarkan asap,Lainnya,tinggi,V2_C6_tinggi_G12,sintetis
+"tolong dicek, pemanas air kamar mandi menyetrum pengguna.",Kamar Mandi,tinggi,V2_C5_tinggi_G10,sintetis
+"tolong dicek, tanda petunjuk kamar mandi mulai pudar.",Kamar Mandi,rendah,V2_C5_rendah_G14,sintetis
+mohon bantuannya karena pintu kamar sulit ditutup namun kunci berfungsi.,Pintu / Jendela,sedang,V2_C2_sedang_G03,sintetis
+"pak/bu, kipas angin tidak berputar.",Lainnya,sedang,V2_C6_sedang_G00,sintetis
+gagang lemari terlepas,Lemari,sedang,V2_C3_sedang_G06,sintetis
+"lmpu sedikit terlalu terang namun masih nyaman, mohon dibantu.",Lampu,rendah,V2_C4_rendah_G13,sintetis
+"min, tanda petunjuk kamar mandi mulai pudar.",Kamar Mandi,rendah,V2_C5_rendah_G14,sintetis
+"pak/bu, lampu hias tidak sesuai warna yang diinginkan.",Lampu,rendah,V2_C4_rendah_G11,sintetis
+"pintu lemari besar hampir jatuh, mohon dibantu.",Lemari,tinggi,V2_C3_tinggi_G02,sintetis
+bingkai lampu berubah warna,Lampu,rendah,V2_C4_rendah_G05,sintetis
+saya ingin melaporkan bahwa ada bekas stiker pada dinding kamar.,Lainnya,rendah,V2_C6_rendah_G14,sintetis
+saya ingin melaporkan bahwa tanda petunjuk kamar mandi mulai pudar.,Kamar Mandi,rendah,V2_C5_rendah_G14,sintetis
+mohon bantuannya karena ada bekas stiker pada dinding kamar.,Lainnya,rendah,V2_C6_rendah_G14,sintetis
+"lapisan meja sedikit mengelupas tanpa bagian tajam, mohon dibantu.",Meja Belajar,rendah,V2_C1_rendah_G03,sintetis
+warna meja belajar tidak merata,Meja Belajar,rendah,V2_C1_rendah_G04,sintetis
+"minta tolong ya, pelapis kursi berubah warna.",Lainnya,rendah,V2_C6_rendah_G11,sintetis
+saya ingin melaporkan bahwa kipas plafon terlepas dan hampir jatuh.,Lainnya,tinggi,V2_C6_tinggi_G05,sintetis
+"pak/bu, lampu mati sendiri setelah beberapa menit tanpa panas atau asap.",Lampu,sedang,V2_C4_sedang_G07,sintetis
+mohon bantuannya karena kipas angin tidak berputar.,Lainnya,sedang,V2_C6_sedang_G00,sintetis
+"min, bingkai lampu berubah warna.",Lampu,rendah,V2_C4_rendah_G05,sintetis
+"tolong dicek, rak berat di atas meja hampir jatuh.",Meja Belajar,tinggi,V2_C1_tinggi_G05,sintetis
+saya ingin melaporkan bahwa kusen jendela berdebu.,Pintu / Jendela,rendah,V2_C2_rendah_G13,sintetis
+"stiker nomor pada pintu terkelupas, mohon dibantu.",Pintu / Jendela,rendah,V2_C2_rendah_G05,sintetis
+mohon bantuannya karena lampu kamar mandi mati tetapi penerangan cadangan tersedia.,Lampu,sedang,V2_C4_sedang_G11,sintetis
+saya ingin melaporkan bahwa jendela tidak bisa ditutup rapat tetapi penguncian aman.,Pintu / Jendela,sedang,V2_C2_sedang_G11,sintetis
+"mau lapor, lampu membaca mati dan mengganggu belajar.",Lampu,sedang,V2_C4_sedang_G05,sintetis
+saya ingin melaporkan bahwa motif kayu meja mulai hilang.,Meja Belajar,rendah,V2_C1_rendah_G11,sintetis
+saya ingin melaporkan bahwa sekat lemari lepas dan barang sulit ditata.,Lemari,sedang,V2_C3_sedang_G12,sintetis
+"tolong dicek, rangka tempat tidur hampir roboh.",Tempat Tidur,tinggi,V2_C0_tinggi_G00,sintetis
+saya ingin melaporkan bahwa rangka tempat tidur hampir roboh.,Tempat Tidur,tinggi,V2_C0_tinggi_G00,sintetis
+cat rangka tempat tidur mengelupas,Tempat Tidur,rendah,V2_C0_rendah_G01,sintetis
+mohon bantuannya karena stiker nomor pada pintu terkelupas.,Pintu / Jendela,rendah,V2_C2_rendah_G05,sintetis
+saya ingin melaporkan bahwa panel listrik mengeluarkan asap.,Lainnya,tinggi,V2_C6_tinggi_G12,sintetis
+"min, rak sepatu bengkok dan susah dipakai.",Lainnya,sedang,V2_C6_sedang_G06,sintetis
+"pak/bu, jahitan kasur terbuka dan busa keluar.",Tempat Tidur,sedang,V2_C0_sedang_G14,sintetis
+"rak lemari berdebu, mohon dibantu.",Lemari,rendah,V2_C3_rendah_G07,sintetis
+"minta tolong ya, jendela gak bsa dikunci dan dapat dibuka dari luar.",Pintu / Jendela,tinggi,V2_C2_tinggi_G10,sintetis
+"pak/bu, pintu kamar tidak bisa dibuka dari dalam.",Pintu / Jendela,tinggi,V2_C2_tinggi_G00,sintetis
+"gagang lemari terlepas, mohon dibantu.",Lemari,sedang,V2_C3_sedang_G06,sintetis
+"pak/bu, kabel lampu terbuka dan dapat tersentuh.",Lampu,tinggi,V2_C4_tinggi_G07,sintetis
+"min, lubang intip pintu buram sehingga susah digunakan.",Pintu / Jendela,sedang,V2_C2_sedang_G13,sintetis
+"kepala ranjang berat hampir jatuh ke penghuni, mohon dibantu.",Tempat Tidur,tinggi,V2_C0_tinggi_G12,sintetis
+"min, ada bekas stiker pada dipan.",Tempat Tidur,rendah,V2_C0_rendah_G08,sintetis
+"tolong dicek, instalasi lampu mengalami korsleting.",Lampu,tinggi,V2_C4_tinggi_G04,sintetis
+mohon bantuannya karena bingkai cermin kamar mandi kusam.,Kamar Mandi,rendah,V2_C5_rendah_G08,sintetis
+mohon bantuannya karena jendela tidak bisa dikunci dan dapat dibuka dari luar.,Pintu / Jendela,tinggi,V2_C2_tinggi_G10,sintetis
+saya ingin melaporkan bahwa alas ranjang melengkung dan mengganggu tidur.,Tempat Tidur,sedang,V2_C0_sedang_G09,sintetis
+"jendela gak bsa dikunci dan dapat dibuka dari luar, mohon dibantu.",Pintu / Jendela,tinggi,V2_C2_tinggi_G10,sintetis
+"tolong dicek, lapisan meja sedikit mengelupas tanpa bagian tajam.",Meja Belajar,rendah,V2_C1_rendah_G03,sintetis
+saya ingin melaporkan bahwa pintu lemari besar hampir jatuh.,Lemari,tinggi,V2_C3_tinggi_G02,sintetis
+"meja belajar hampir roboh menimpa kaki, mohon dibantu.",Meja Belajar,tinggi,V2_C1_tinggi_G00,sintetis
+"pak/bu, selang shower bocor sedikit.",Kamar Mandi,sedang,V2_C5_sedang_G07,sintetis
+"rel laci meja bengkok, mohon dibantu.",Meja Belajar,sedang,V2_C1_sedang_G05,sintetis
+"tolong dicek, warna meja belajar tidak merata.",Meja Belajar,rendah,V2_C1_rendah_G04,sintetis
+"tolong dicek, pelapis kursi berubah warna.",Lainnya,rendah,V2_C6_rendah_G11,sintetis
+"minta tolong ya, lapisan meja sedikit mengelupas tanpa bagian tajam.",Meja Belajar,rendah,V2_C1_rendah_G03,sintetis
+"minta tolong ya, lapisan luar lemari menguning.",Lemari,rendah,V2_C3_rendah_G14,sintetis
+"minta tolong ya, lmpu membaca mati dan mengganggu belajar.",Lampu,sedang,V2_C4_sedang_G05,sintetis
+"ukuran kasur gak pas dengan dipan, mohon dibantu.",Tempat Tidur,sedang,V2_C0_sedang_G11,sintetis
+mohon bantuannya karena rak berat di atas meja hampir jatuh.,Meja Belajar,tinggi,V2_C1_tinggi_G05,sintetis
+"bingkai cermin kmr mandi kusam, mohon dibantu.",Kamar Mandi,rendah,V2_C5_rendah_G08,sintetis
+saya ingin melaporkan bahwa rel laci meja bengkok.,Meja Belajar,sedang,V2_C1_sedang_G05,sintetis
+mohon bantuannya karena rak lemari berdebu.,Lemari,rendah,V2_C3_rendah_G07,sintetis
+"kipas angin gak berputar, mohon dibantu.",Lainnya,sedang,V2_C6_sedang_G00,sintetis
+saya ingin melaporkan bahwa ukuran kasur tidak pas dengan dipan.,Tempat Tidur,sedang,V2_C0_sedang_G11,sintetis
+"pak/bu, gagang keran kusam tetapi berfungsi.",Kamar Mandi,rendah,V2_C5_rendah_G10,sintetis
+mohon bantuannya karena tanda petunjuk kamar mandi mulai pudar.,Kamar Mandi,rendah,V2_C5_rendah_G14,sintetis
+"pak/bu, tempat tidur ambruk saat digunakan.",Tempat Tidur,tinggi,V2_C0_tinggi_G03,sintetis
+"min, rel laci meja bengkok.",Meja Belajar,sedang,V2_C1_sedang_G05,sintetis
+"mau lapor, kabel lampu terbuka dan dapat tersentuh.",Lampu,tinggi,V2_C4_tinggi_G07,sintetis
+"ada noda kecil pada kaca jendela, mohon dibantu.",Pintu / Jendela,rendah,V2_C2_rendah_G07,sintetis
+"pak/bu, rak sepatu bengkok dan sulit dipakai.",Lainnya,sedang,V2_C6_sedang_G06,sintetis
+saya ingin melaporkan bahwa kipas angin tidak berputar.,Lainnya,sedang,V2_C6_sedang_G00,sintetis
+"permisi kak, ada noda kecil pada kaca jendela.",Pintu / Jendela,rendah,V2_C2_rendah_G07,sintetis
+"minta tolong ya, lmpu kmr mandi mati tetapi penerangan cadangan tersedia.",Lampu,sedang,V2_C4_sedang_G11,sintetis
+motif kayu meja mulai hilang,Meja Belajar,rendah,V2_C1_rendah_G11,sintetis
+"minta tolong ya, meja gak rata sehingga laptop sulit diletakkan.",Meja Belajar,sedang,V2_C1_sedang_G09,sintetis
+instalasi lampu mengalami korsleting,Lampu,tinggi,V2_C4_tinggi_G04,sintetis
+"tolong dicek, lemari terdapat noda kecil.",Lemari,rendah,V2_C3_rendah_G02,sintetis
+mohon bantuannya karena meja tidak rata sehingga laptop sulit diletakkan.,Meja Belajar,sedang,V2_C1_sedang_G09,sintetis
+"mau lapor, jendela tidak bisa dikunci dan dapat dibuka dari luar.",Pintu / Jendela,tinggi,V2_C2_tinggi_G10,sintetis
+magnet penutup lemari tidak berfungsi,Lemari,sedang,V2_C3_sedang_G11,sintetis
+"permisi kak, pintu lemari menjepit jari hingga terluka.",Lemari,tinggi,V2_C3_tinggi_G12,sintetis
+"min, kaki meja retak parah dan nggak mampu menahan beban.",Meja Belajar,tinggi,V2_C1_tinggi_G06,sintetis
+"tolong dicek, kusen jendela berdebu.",Pintu / Jendela,rendah,V2_C2_rendah_G13,sintetis
+"pak/bu, cat rangka tempat tidur mengelupas.",Tempat Tidur,rendah,V2_C0_rendah_G01,sintetis
+"minta tolong ya, magnet penutup lemari gak berfungsi.",Lemari,sedang,V2_C3_sedang_G11,sintetis
+"minta tolong ya, pintu lemari menjepit jari hingga terluka.",Lemari,tinggi,V2_C3_tinggi_G12,sintetis
+"minta tolong ya, selang shower bocor sedikit.",Kamar Mandi,sedang,V2_C5_sedang_G07,sintetis
+"min, kusen jendela berdebu.",Pintu / Jendela,rendah,V2_C2_rendah_G13,sintetis
+"min, alas ranjang melengkung dan mengganggu tidur.",Tempat Tidur,sedang,V2_C0_sedang_G09,sintetis
+mohon bantuannya karena kaca lemari pecah dan berserakan.,Lemari,tinggi,V2_C3_tinggi_G01,sintetis
+kipas angin tidak berputar,Lainnya,sedang,V2_C6_sedang_G00,sintetis
+kepala ranjang berat hampir jatuh ke penghuni,Tempat Tidur,tinggi,V2_C0_tinggi_G12,sintetis
+"tanda petunjuk kmr mandi mulai pudar, mohon dibantu.",Kamar Mandi,rendah,V2_C5_rendah_G14,sintetis
+"mau lapor, pemanas air kamar mandi menyetrum pengguna.",Kamar Mandi,tinggi,V2_C5_tinggi_G10,sintetis
+"minta tolong ya, cat rangka tempat tidur mengelupas.",Tempat Tidur,rendah,V2_C0_rendah_G01,sintetis
+"minta tolong ya, stiker nomor pada pintu terkelupas.",Pintu / Jendela,rendah,V2_C2_rendah_G05,sintetis
+"minta tolong ya, ventilasi kmr mandi gak berfungsi dan ruangan lembap.",Kamar Mandi,sedang,V2_C5_sedang_G12,sintetis
+"pak/bu, papan informasi lepas namun sudah diamankan.",Lainnya,sedang,V2_C6_sedang_G12,sintetis
+"pak/bu, wastafel berat terlepas dari dinding.",Kamar Mandi,tinggi,V2_C5_tinggi_G06,sintetis
+"min, pemanas air kamar mandi menyetrum pengguna.",Kamar Mandi,tinggi,V2_C5_tinggi_G10,sintetis

@@ -13,6 +13,8 @@ import FotoPicker from '../molecules/FotoPicker';
 
 // Import komponen Atom
 import PengaduanButton from '../atoms/PengaduanButton';
+import PengaduanAICard from '../molecules/PengaduanAICard';
+import type { useAIPengaduan } from '../../hooks/use-ai-pengaduan';
 
 interface PengaduanFormProps {
   jenisBarang: string;
@@ -22,6 +24,9 @@ interface PengaduanFormProps {
   deskripsi: string;
   foto: string | null;
   loading: boolean;
+  ai: ReturnType<typeof useAIPengaduan>;
+  analisisPengaduan: () => Promise<unknown>;
+  gunakanRekomendasiJenis: () => void;
 
   errorJenisBarang?: string;
   errorJenisBarangLainnya?: string;
@@ -46,6 +51,9 @@ export default function PengaduanForm({
   deskripsi,
   foto,
   loading,
+  ai,
+  analisisPengaduan,
+  gunakanRekomendasiJenis,
 
   errorJenisBarang,
   errorJenisBarangLainnya,
@@ -64,18 +72,6 @@ export default function PengaduanForm({
   return (
     <View style={styles.container}>
 
-      {/* Pilihan Jenis Fasilitas */}
-      <JenisBarangDropdown
-        jenisBarang={jenisBarang}
-        dropdownOpen={dropdownOpen}
-        jenisBarangLainnya={jenisBarangLainnya}
-        errorJenisBarang={errorJenisBarang}
-        errorJenisBarangLainnya={errorJenisBarangLainnya}
-        setDropdownOpen={setDropdownOpen}
-        setJenisBarangLainnya={setJenisBarangLainnya}
-        handlePilihJenis={handlePilihJenis}
-      />
-
       {/* Input Lokasi */}
       <LokasiInput
         lokasi={lokasi}
@@ -88,6 +84,27 @@ export default function PengaduanForm({
         deskripsi={deskripsi}
         setDeskripsi={setDeskripsi}
         errorDeskripsi={errorDeskripsi}
+      />
+
+      <PengaduanAICard
+        description={deskripsi}
+        selectedCategory={jenisBarang}
+        ai={ai}
+        disabled={loading}
+        onAnalyze={analisisPengaduan}
+        onApply={gunakanRekomendasiJenis}
+      />
+
+      {/* Pilihan Jenis Fasilitas */}
+      <JenisBarangDropdown
+        jenisBarang={jenisBarang}
+        dropdownOpen={dropdownOpen}
+        jenisBarangLainnya={jenisBarangLainnya}
+        errorJenisBarang={errorJenisBarang}
+        errorJenisBarangLainnya={errorJenisBarangLainnya}
+        setDropdownOpen={setDropdownOpen}
+        setJenisBarangLainnya={setJenisBarangLainnya}
+        handlePilihJenis={handlePilihJenis}
       />
 
       {/* Pilih Foto */}

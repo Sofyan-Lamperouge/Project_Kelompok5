@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef } from 'react';
-import { Animated, Keyboard, StyleSheet, TextInput, TextInputProps, View } from 'react-native';
+import { Animated, Keyboard, Platform, StyleSheet, TextInput, TextInputProps, View } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { Colors } from '../../styles/colors';
 import { MIN_PASSWORD, RegisterField, useRegisterForm } from '../../hooks/use-register-form';
@@ -44,7 +44,7 @@ interface RegisterFormProps {
 export function RegisterForm({ onSuccess }: RegisterFormProps) {
   // ← BARU: ambil blurField dari hook
   const { values, errors, formError, loading, success, setValue, blurField, submit } = useRegisterForm();
-  const inputs = useRef<Partial<Record<RegisterField, TextInput | null>>>({});
+  const inputs = useRef<Partial<Record<RegisterField, React.ComponentRef<typeof TextInput> | null>>>({});
   const shake = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {

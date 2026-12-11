@@ -44,3 +44,24 @@ example
 # generated native folders
 /ios
 /android
+
+# AI Training Environment
+ai-training/.venv/
+ai-training/__pycache__/
+ai-training/experiments/
+ai-training/output/
+
+# Python Cache
+__pycache__/
+*.pyc
+
+# Source Code Archive
+/src.zip
+
+# Environment Variables
+.env
+.env.*
+!.env.example
+
+# EAS Inspection
+/eas-archive/

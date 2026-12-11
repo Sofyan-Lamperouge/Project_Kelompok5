@@ -1,22 +1,19 @@
+import type { ComplaintPriority } from '../ai/types';
 
 import { IconName } from '../components/atoms/AppIcon';
 
-/** Sama persis dengan pilihan "jenis barang" di form pengaduan mahasiswa. */
-export type JenisPengaduan =
-  | 'Lampu'
-  | 'AC / Kipas'
-  | 'Tempat Tidur'
-  | 'Pintu / Jendela'
-  | 'Meja / Kursi'
-  | 'Kamar Mandi';
+import { JENIS_BARANG } from '../constants/pengaduan';
+
+export type JenisPengaduan = (typeof JENIS_BARANG)[number];
 
 export const JENIS_ICONS: Record<JenisPengaduan, IconName> = {
-  Lampu: 'lightbulb-outline',
-  'AC / Kipas': 'fan',
   'Tempat Tidur': 'bed-outline',
+  'Meja Belajar': 'table-furniture',
   'Pintu / Jendela': 'door',
-  'Meja / Kursi': 'table-furniture',
+  'Lemari': 'wardrobe-outline',
+  'Lampu': 'lightbulb-outline',
   'Kamar Mandi': 'shower',
+  'Lainnya': 'dots-horizontal',
 };
 
 export type ComplaintStatus = 'baru' | 'diproses' | 'selesai';
@@ -32,10 +29,22 @@ export interface Complaint {
   nama: string;
   nim: string;
   jenis: JenisPengaduan;
+  jenis_lainnya?: string | null;
   lokasi: string;
   deskripsi: string;
   ago: string;
   status: ComplaintStatus;
+
+  // Metadata AI dan review admin; opsional untuk data lama dan dummy.
+  jenis_ai?: JenisPengaduan | null;
+  prioritas_ai?: ComplaintPriority | null;
+  confidence_jenis?: number | null;
+  confidence_prioritas?: number | null;
+  ai_analyzed_at?: string | null;
+  ai_model_version?: string | null;
+  prioritas?: ComplaintPriority | null;
+  reviewed_by?: string | null;
+  reviewed_at?: string | null;
 
   /** Lokasi file foto di Supabase Storage. */
   foto_path?: string | null;
@@ -60,7 +69,8 @@ export const INITIAL_COMPLAINTS: readonly Complaint[] = [
     id: 'c2',
     nama: 'Fatimah Azzahra',
     nim: '2201020034',
-    jenis: 'AC / Kipas',
+    jenis: 'Lainnya',
+    jenis_lainnya: 'Kipas angin',
     lokasi: 'Gedung Qodim · Kamar 203',
     deskripsi: 'Kipas angin berbunyi keras dan sering mati sendiri saat malam hari.',
     ago: '1 jam lalu',
@@ -100,7 +110,8 @@ export const INITIAL_COMPLAINTS: readonly Complaint[] = [
     id: 'c6',
     nama: 'Salsabila Nur',
     nim: '2301020077',
-    jenis: 'Meja / Kursi',
+    jenis: 'Lainnya',
+    jenis_lainnya: 'Kursi belajar',
     lokasi: 'Gedung Qodim · Kamar 412',
     deskripsi: 'Kaki kursi belajar patah.',
     ago: '2 hari lalu',

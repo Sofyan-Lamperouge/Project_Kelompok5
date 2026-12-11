@@ -9,7 +9,6 @@ import { TabBarIcon } from '../../components/molecules/TabBarIcon';
 
 import { RequireAuth } from '../../components/organisms/RequireAuth';
 
-type IconProps = { focused: boolean; color: string; size: number };
 
 export default function TabLayout() {
   return (
@@ -55,7 +54,7 @@ function StudentTabs() {
           name="beranda"
           options={{
             title: 'Beranda',
-            tabBarIcon: ({ focused, color, size }: IconProps) => (
+            tabBarIcon: ({ focused, color, size }) => (
               <TabBarIcon active="home" inactive="home-outline" focused={focused} color={color} size={size} />
             ),
           }}
@@ -64,7 +63,7 @@ function StudentTabs() {
           name="reservasi"
           options={{
             title: 'Reservasi',
-            tabBarIcon: ({ focused, color, size }: IconProps) => (
+            tabBarIcon: ({ focused, color, size }) => (
               <TabBarIcon active="calendar" inactive="calendar-outline" focused={focused} color={color} size={size} />
             ),
           }}
@@ -73,7 +72,7 @@ function StudentTabs() {
           name="pengaduan"
           options={{
             title: 'Pengaduan',
-            tabBarIcon: ({ focused, color, size }: IconProps) => (
+            tabBarIcon: ({ focused, color, size }) => (
               <TabBarIcon active="chatbubble-ellipses" inactive="chatbubble-ellipses-outline" focused={focused} color={color} size={size} />
             ),
           }}
@@ -82,7 +81,7 @@ function StudentTabs() {
           name="profil"
           options={{
             title: 'Profil',
-            tabBarIcon: ({ focused, color, size }: IconProps) => (
+            tabBarIcon: ({ focused, color, size }) => (
               <TabBarIcon active="person" inactive="person-outline" focused={focused} color={color} size={size} />
             ),
           }}

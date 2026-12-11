@@ -1,9 +1,10 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import type { ComplaintPriority } from '../ai/types';
 import { Complaint, ComplaintStatus } from '../data/complaints';
 import { RequestStatus, ReservationRequest } from '../data/admin-dashboard';
 import { Building } from '../data/buildings';
 import { decideReservation, fetchReservations } from '../services/reservations-service';
-import { fetchComplaints, updateComplaintStatus } from '../services/complaints-service';
+import { fetchComplaints, updateComplaintStatus, reviewComplaintPriority } from '../services/complaints-service';
 import { fetchBuildings } from '../services/rooms-service';
 
 interface Remote<T> {
@@ -54,6 +55,8 @@ interface AdminDataValue {
   /** Menyimpan status ke Supabase; melempar error bila ditolak server. */
   setComplaintStatus: (id: string, status: Exclude<ComplaintStatus, 'baru'>) => Promise<void>;
 
+  setComplaintPriority: (id: string, priority: ComplaintPriority) => Promise<void>;
+
   /** Gedung + kamar (untuk statistik Dashboard). */
   buildings: readonly Building[];
   buildingsLoading: boolean;
@@ -97,6 +100,14 @@ export function AdminDataProvider({ children }: { children: React.ReactNode }) {
     [setComplaints],
   );
 
+  const setComplaintPriority = useCallback(
+    async (id: string, priority: ComplaintPriority) => {
+      await reviewComplaintPriority(id, priority);
+      await reloadComplaints();
+    },
+    [reloadComplaints],
+  );
+
   const reloadAll = useCallback(async () => {
     await Promise.all([reloadRequests(), reloadComplaints(), reloadBuildings()]);
   }, [reloadRequests, reloadComplaints, reloadBuildings]);
@@ -113,6 +124,7 @@ export function AdminDataProvider({ children }: { children: React.ReactNode }) {
       complaintsError: com.error,
       reloadComplaints,
       setComplaintStatus,
+      setComplaintPriority,
       buildings: bld.data,
       buildingsLoading: bld.loading,
       buildingsError: bld.error,
@@ -121,7 +133,7 @@ export function AdminDataProvider({ children }: { children: React.ReactNode }) {
     }),
     [
       req.data, req.loading, req.error, reloadRequests, setRequestStatus,
-      com.data, com.loading, com.error, reloadComplaints, setComplaintStatus,
+      com.data, com.loading, com.error, reloadComplaints, setComplaintStatus, setComplaintPriority,
       bld.data, bld.loading, bld.error, reloadBuildings, reloadAll,
     ],
   );

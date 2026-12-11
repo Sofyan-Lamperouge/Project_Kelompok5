@@ -1,8 +1,17 @@
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { useFocusEffect } from 'expo-router';
+import type { ComplaintPriority } from '../ai/types';
 import { Complaint, ComplaintStatus } from '../data/complaints';
 import { useAdminData } from '../context/AdminDataContext';
 import { Notice } from './use-pengajuan-admin';
+
+function prioritasLabel(priority: ComplaintPriority): string {
+  return priority.charAt(0).toUpperCase() + priority.slice(1);
+}
+
+export function getEffectivePriority(complaint: Complaint): ComplaintPriority | null {
+  return complaint.prioritas ?? complaint.prioritas_ai ?? null;
+}
 
 type ComplaintAction = Exclude<ComplaintStatus, 'baru'>;
 
@@ -12,13 +21,14 @@ interface PendingAction {
 }
 
 export function usePengaduanAdmin() {
-  const { complaints, complaintsLoading, complaintsError, reloadComplaints, setComplaintStatus } = useAdminData();
+  const { complaints, complaintsLoading, complaintsError, reloadComplaints, setComplaintStatus, setComplaintPriority } = useAdminData();
   const [filter, setFilter] = useState<ComplaintStatus>('baru');
   const [pending, setPending] = useState<PendingAction | null>(null);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [notice, setNotice] = useState<Notice | null>(null);
   const [error, setError] = useState<string | null>(null);
   const busy = useRef(false);
+  const [reviewingId, setReviewingId] = useState<string | null>(null);
 
   // Muat ulang tiap halaman ini dibuka (laporan baru dari mahasiswa, atau diproses admin lain).
   useFocusEffect(
@@ -66,7 +76,31 @@ export function usePengaduanAdmin() {
     }
   }, [pending, setComplaintStatus, reloadComplaints]);
 
+  const reviewPriority = useCallback(async (
+    complaint: Complaint,
+    priority: ComplaintPriority,
+  ): Promise<boolean> => {
+    if (busy.current) return false;
+    busy.current = true;
+    setReviewingId(complaint.id);
+    setError(null);
+    setNotice(null);
+    try {
+      await setComplaintPriority(complaint.id, priority);
+      setNotice({ title: 'Prioritas berhasil diverifikasi', message: `${complaint.jenis} · ${prioritasLabel(priority)}` });
+      return true;
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Gagal menyimpan prioritas.');
+      return false;
+    } finally {
+      busy.current = false;
+      setReviewingId(null);
+    }
+  }, [setComplaintPriority]);
+
   return {
+    reviewPriority,
+    reviewingId,
     filter,
     setFilter,
     counts,

@@ -13,7 +13,7 @@ interface FormFieldProps extends Omit<AppInputProps, 'error' | 'rightElement' | 
   secure?: boolean;
 }
 
-export const FormField = forwardRef<TextInput, FormFieldProps>(function FormField(
+export const FormField = forwardRef<React.ComponentRef<typeof TextInput>, FormFieldProps>(function FormField(
   { hint, error, secure = false, accessibilityLabel, placeholder, ...inputProps },
   ref,
 ) {
