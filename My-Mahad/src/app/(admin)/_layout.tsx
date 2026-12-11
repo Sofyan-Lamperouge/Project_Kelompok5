@@ -24,6 +24,7 @@ const TAB_ITEMS: readonly TabItem[] = [
   { name: 'kelola-kamar', title: 'Kamar', active: 'bed', inactive: 'bed-outline' },
   { name: 'kelola-pengaduan', title: 'Pengaduan', active: 'chatbubble-ellipses', inactive: 'chatbubble-ellipses-outline' },
   { name: 'kelola-absensi', title: 'Absensi', active: 'qr-code', inactive: 'qr-code-outline' },
+  { name: 'kelola-tutor', title: 'Tutor', active: 'people', inactive: 'people-outline' },
 ];
 
 // Hanya Dashboard yang punya header hijau (ikon status bar putih); halaman lain berlatar terang.
