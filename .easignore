@@ -1,0 +1,50 @@
+# Git
+.git
+
+# Node dependencies
+node_modules
+
+# Expo cache
+.expo
+.expo-shared
+
+# Build output
+dist
+web-build
+coverage
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Native directories
+android
+ios
+
+# AI training
+ai-training
+
+# Python environment
+.venv
+__pycache__
+*.pyc
+
+# Archives
+src.zip
+eas-archive
+
+# Logs
+*.log
+
+# Signing credentials
+*.jks
+*.keystore
+*.p8
+*.p12
+*.key
+credentials.json
+
+# Operating system
+.DS_Store
+Thumbs.db

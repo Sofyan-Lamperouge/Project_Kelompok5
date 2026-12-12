@@ -1,0 +1,58 @@
+diff --git a/node_modules/react-native-fast-tflite/android/src/main/java/com/margelo/nitro/tflite/HybridAssetLoader.kt b/node_modules/react-native-fast-tflite/android/src/main/java/com/margelo/nitro/tflite/HybridAssetLoader.kt
+index c2360f5..f5f2535 100644
+--- a/node_modules/react-native-fast-tflite/android/src/main/java/com/margelo/nitro/tflite/HybridAssetLoader.kt
++++ b/node_modules/react-native-fast-tflite/android/src/main/java/com/margelo/nitro/tflite/HybridAssetLoader.kt
+@@ -1,7 +1,11 @@
++
+ package com.margelo.nitro.tflite
+ 
++import android.annotation.SuppressLint
++import android.util.Log
+ import androidx.annotation.Keep
+ import com.facebook.proguard.annotations.DoNotStrip
++import com.margelo.nitro.NitroModules
+ import com.margelo.nitro.core.ArrayBuffer
+ import com.margelo.nitro.core.Promise
+ import java.net.URL
+@@ -9,10 +13,40 @@ import java.net.URL
+ @Keep
+ @DoNotStrip
+ class HybridAssetLoader : HybridAssetLoaderSpec() {
++
+   override fun loadAsset(path: String): Promise<ArrayBuffer> {
+     return Promise.async {
+-      val bytes = URL(path).readBytes()
++      Log.i("TFLite", "Loading model: $path")
++
++      val bytes = if (path.contains("://")) {
++        URL(path).readBytes()
++      } else {
++        loadLocalResource(path)
++      }
++
++      Log.i("TFLite", "Model loaded: ${bytes.size} bytes")
++
+       return@async ArrayBuffer.copy(bytes)
+     }
+   }
++
++  @SuppressLint("DiscouragedApi")
++  private fun loadLocalResource(path: String): ByteArray {
++    val context = NitroModules.applicationContext
++      ?: throw Error("Android context is unavailable.")
++
++    val resourceId = context.resources.getIdentifier(
++      path,
++      "raw",
++      context.packageName
++    )
++
++    if (resourceId == 0) {
++      throw Error("TFLite model not found: $path")
++    }
++
++    return context.resources
++      .openRawResource(resourceId)
++      .use { it.readBytes() }
++  }
+ }

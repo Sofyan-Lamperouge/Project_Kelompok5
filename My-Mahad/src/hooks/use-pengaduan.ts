@@ -89,27 +89,39 @@ export function usePengaduan() {
       throw new Error('Foto tidak dapat dibaca. Silakan pilih ulang foto.');
     }
 
-    const blob = await response.blob();
+    const buffer = await response.arrayBuffer();
 
-    if (blob.size > MAX_PHOTO_SIZE) {
+    if (buffer.byteLength === 0) {
+      throw new Error('Foto kosong. Silakan pilih ulang foto.');
+    }
+
+    if (buffer.byteLength > MAX_PHOTO_SIZE) {
       throw new Error('Ukuran foto maksimal 5 MB.');
     }
 
-    // Menentukan format foto berdasarkan nama file.
-    const extensionMatch = fotoUri
-      .split('?')[0]
-      .match(/\.(jpg|jpeg|png|webp)$/i);
+    // Identifikasi format dari isi file, bukan ekstensi URI.
+    const bytes = new Uint8Array(buffer);
+    let extension: string;
+    let contentType: string;
 
-    const extension = extensionMatch
-      ? extensionMatch[1].toLowerCase()
-      : 'jpg';
-
-    const contentType =
-      extension === 'png'
-        ? 'image/png'
-        : extension === 'webp'
-          ? 'image/webp'
-          : 'image/jpeg';
+    if (bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) {
+      extension = 'jpg';
+      contentType = 'image/jpeg';
+    } else if (
+      [137, 80, 78, 71, 13, 10, 26, 10].every((v, i) => bytes[i] === v)
+    ) {
+      extension = 'png';
+      contentType = 'image/png';
+    } else if (
+      bytes.length >= 12 &&
+      String.fromCharCode(...bytes.subarray(0, 4)) === 'RIFF' &&
+      String.fromCharCode(...bytes.subarray(8, 12)) === 'WEBP'
+    ) {
+      extension = 'webp';
+      contentType = 'image/webp';
+    } else {
+      throw new Error('Format foto tidak didukung. Gunakan JPG, PNG, atau WebP.');
+    }
 
     // Folder pertama harus sama dengan ID pengguna
     // agar sesuai dengan kebijakan Storage.
@@ -117,7 +129,7 @@ export function usePengaduan() {
 
     const { error } = await supabase.storage
       .from(PHOTO_BUCKET)
-      .upload(filePath, blob, {
+      .upload(filePath, buffer, {
         contentType,
         upsert: false,
       });

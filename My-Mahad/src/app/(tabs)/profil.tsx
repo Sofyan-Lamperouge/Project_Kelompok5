@@ -115,15 +115,8 @@ export default function ProfilScreen() {
   return (
     <View style={styles.container}>
         
-        {/* HEADER HIJAU DENGAN BATIK */}
+        {/* HEADER HIJAU */}
         <View style={styles.headerBackground}>
-          
-          <Image 
-            source={require('../../../assets/images/batik.png')} 
-            style={styles.batikBackground}
-            resizeMode="cover"
-          />
-
           <View style={styles.headerOverlay} />
           
           <Text style={styles.headerTitle}>Profil</Text>
@@ -169,14 +162,6 @@ export default function ProfilScreen() {
             <Ionicons name="log-out-outline" size={20} color="#FFFFFF" style={{ marginRight: 8 }} />
             <Text style={styles.logoutText}>Keluar</Text>
           </TouchableOpacity>
-
-          {/* LOGO MASJID DITATA RAPI DI BAWAH */}
-          <View style={styles.mosqueIllustration}>
-             <Image 
-                source={require('../../../assets/images/logo-masjid.png')} 
-                style={styles.mosqueImage} 
-             />
-          </View>
 
         </View>
       
@@ -259,7 +244,7 @@ export default function ProfilScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#FFFFFF' },
   
-  // --- HEADER HIJAU & BATIK ---
+  // --- HEADER HIJAU ---
   headerBackground: {
     backgroundColor: '#0A704A', 
     height: 240, 
@@ -269,13 +254,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     position: 'relative',
     overflow: 'hidden',
-  },
-  batikBackground: {
-    position: 'absolute',
-    top: 0, left: 0, right: 0, bottom: 0,
-    width: '100%',
-    height: '100%',
-    opacity: 0.8, 
   },
   headerOverlay: {
     position: 'absolute',
@@ -388,21 +366,6 @@ const styles = StyleSheet.create({
   },
   logoutText: { color: '#FFFFFF', fontSize: 16, fontWeight: 'bold' },
   
-  // --- LOGO MASJID DITATA DI BAWAH ---
-  mosqueIllustration: { 
-    flex: 1, 
-    justifyContent: 'center', // Posisi di tengah sisa ruang
-    alignItems: 'center', 
-    marginTop: 20,
-    paddingBottom: 80, // Jarak aman dari tab bar bawah
-  },
-  mosqueImage: { 
-    width: 150, 
-    height: 150, 
-    opacity: 0.15, // Dibuat transparan elegan
-    resizeMode: 'contain' 
-    // tintColor dihapus agar gambar asli muncul
-  },
 
   // --- MODAL STYLES ---
   fullImageContainer: {
