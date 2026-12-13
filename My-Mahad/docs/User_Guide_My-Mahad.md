@@ -8,9 +8,9 @@
 
 ## Anggota Kelompok
 1. Mohammad Sofyan Nurseha — 2488010031
-2. Faiz Alfareesi — 2488010012
-3. Ashfahani Hasyim — 22880100
-4. Nisa Naila — 24880100
+2. Faiz Alfaresi — 2488010012
+3. Ashfahani Hasyim — 2488010070
+4. Nisa Naila — 2488010024
 
 ## Daftar Isi
 
@@ -441,4 +441,4 @@ Segera hubungi petugas asrama. Jangan menunggu prediksi AI atau perubahan status
 | Versi | Tanggal | Perubahan |
 | --- | --- | --- |
 | 1.0.0 | 12 Desember 2026 | Rilis awal APK Android dengan fitur pengelolaan asrama dan asisten AI pengaduan. |
-| 1.0.1 | 13 Desember 2026 (tanggal panduan) | Pembaruan ikon My-Mahad, perbaikan pemuatan model AI pada Android, dan perbaikan unggah foto pengaduan. |
+| 1.0.1 | 12 Desember 2026 | Pembaruan ikon My-Mahad, perbaikan pemuatan model AI pada Android, dan perbaikan unggah foto pengaduan. |
