@@ -1,4 +1,4 @@
-# User Guide — My-Mahad
+# User Guide My-Mahad
 
 **Versi:** 1.0.1  
 **Tanggal:** 13 Desember 2026  
